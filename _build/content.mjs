@@ -69,8 +69,8 @@ export const projects = [
     name: "Certus TwinGuard",
     kind: "Final year research project",
     pitch: "Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.",
-    status: "Paper and open artifact, Nov 2026",
-    role: "Lead architect and primary developer, team of three",
+    status: "Manuscript submitted to Computer Networks, 2026; open artifact",
+    role: "Co-author, lead architect and primary developer, team of three",
     stack: ["Rust", "Python", "Node.js", "QUIC / TLS 1.3", "etcd", "MongoDB", "MQTT", "Docker", "ProVerif"],
     repo: "https://github.com/waris206/Certus_twinguard",
     metric: ["0 / 65", "attack unlocks executed on the held smart lock"],
@@ -215,7 +215,8 @@ export const projects = [
     built: [
       "JWT authentication with 15 minute access tokens and TOTP based MFA.",
       "Account lockout after 5 failed logins, for 30 minutes.",
-      "Role based access control with three roles, and an audit log of every change.",
+      "Role based access control with three roles, and a tamper evident audit log chained with HMAC-SHA256.",
+      "Rate limiting on the API and encrypted storage of secrets.",
       "Automatic IP address management and a sync agent that applies changes to the WireGuard server.",
     ],
     results: [
@@ -302,24 +303,25 @@ export const tools = [
 ];
 
 export const experience = [
-  { when: "Jun 2026 to now", title: "Zero Trust Security Intern", org: "Protect Lab", body: "Applying NIST SP 800-207 to smart home digital twins: policy enforcement, continuous trust evaluation and segmentation." },
-  { when: "Jun to Jul 2026", title: "Network Security Intern", org: "Watchium Security", body: "Hardened Ubuntu servers with Fail2Ban, ran Burp Suite assessments of mobile apps and correlated logs across systems." },
-  { when: "2025 to 2026", title: "Team lead", org: "Binary Beasts CTF team", body: "Lead the team on CTFtime, organise practice and write up solutions." },
-  { when: "Aug to Dec 2025", title: "Lab Demonstrator, Computer Networks", org: "FAST NUCES Islamabad", body: "Ran networking labs for undergraduate students: subnetting, routing, VLANs and packet analysis." },
+  { when: "Jun 2026 to now", title: "Zero Trust Security Intern", org: "Protect Lab", body: "Building a NIST SP 800-207 Zero Trust architecture for smart home digital twins with QUIC transport, micro-segmentation and least privilege access, plus a trust engine that uses Isolation Forest to spot unusual behaviour. Also assessing MQTT based IoT traffic and designing device level access controls." },
+  { when: "Jun to Jul 2026", title: "Network Security Intern", org: "Watchium Security", body: "Hardened Ubuntu web servers with UFW, SSH keys, Nginx security headers and HTTPS, and checked the result with Nmap. Tuned Fail2Ban against brute force and password spraying on SSH, Nginx and an API, correlated journalctl, rsyslog and auditd logs into incident timelines, and tested mobile apps' TLS and API exposure with Burp Suite and HTTP Toolkit." },
+  { when: "2025 to 2026", title: "Team lead", org: "Binary Beasts CTF team", body: "Lead a five member team on CTFtime across cryptography, digital forensics, reverse engineering, web, OSINT and binary exploitation, with public writeups." },
+  { when: "Aug to Dec 2025", title: "Lab Demonstrator, Computer Networks", org: "FAST NUCES Islamabad", body: "Ran hands on labs on TCP/IP, subnetting, VLANs, routing and switching with Wireshark and Cisco Packet Tracer, and helped students troubleshoot connectivity." },
 ];
 
 export const education = {
   degree: "BS Cyber Security",
   school: "FAST NUCES Islamabad",
   when: "2023 to 2027",
-  detail: "CGPA 3.65 / 4.00, Dean's List in 5 of 6 semesters. Coursework in cloud computing and cloud security, networking, blockchain and digital forensics.",
+  detail: "CGPA 3.65 / 4.00, Dean's List in 5 of 6 semesters. Coursework includes network security, cryptography, distributed systems and blockchain, secure software design, web security, digital forensics and cloud security.",
 };
 
 export const certs = [
-  { name: "CompTIA PenTest+", by: "CompTIA" },
-  { name: "Jr Penetration Tester", by: "TryHackMe" },
   { name: "TryHackMe, top 1% globally", by: "TryHackMe", href: "https://tryhackme.com/p/XORgeist" },
-  { name: "Google Cybersecurity Certificate", by: "Google", href: "certificates/google-cyber-security.pdf" },
-  { name: "Connect and Protect: Networks and Network Security", by: "Google", href: "certificates/connect-and-protect-networks-and-network-security.pdf" },
-  { name: "Sound the Alarm: Detection and Response", by: "Google", href: "certificates/sound-the-alarm-detection-and-response.pdf" },
+  { name: "Google Cybersecurity Professional Certificate", by: "Google", href: "certificates/google-cyber-security.pdf" },
+  { name: "Cisco Ethical Hacker", by: "Cisco" },
+  { name: "Junior Penetration Tester", by: "TryHackMe" },
+  { name: "SOC Level 1", by: "TryHackMe" },
+  { name: "SOC Analyst path", by: "LetsDefend" },
+  { name: "AWS Essentials", by: "AWS Academy" },
 ];

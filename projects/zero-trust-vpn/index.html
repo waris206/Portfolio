@@ -65,7 +65,7 @@
       <h2 id="problem">The problem</h2>
       <p>Small teams often run WireGuard by copying keys and editing config files by hand. Nobody knows who has access, old peers are never removed, and one leaked laptop key opens the network.</p>
       <h2 id="built">What I built</h2>
-      <ul><li>JWT authentication with 15 minute access tokens and TOTP based MFA.</li><li>Account lockout after 5 failed logins, for 30 minutes.</li><li>Role based access control with three roles, and an audit log of every change.</li><li>Automatic IP address management and a sync agent that applies changes to the WireGuard server.</li></ul>
+      <ul><li>JWT authentication with 15 minute access tokens and TOTP based MFA.</li><li>Account lockout after 5 failed logins, for 30 minutes.</li><li>Role based access control with three roles, and a tamper evident audit log chained with HMAC-SHA256.</li><li>Rate limiting on the API and encrypted storage of secrets.</li><li>Automatic IP address management and a sync agent that applies changes to the WireGuard server.</li></ul>
       <h2 id="tested">How I tested it</h2>
       <p>Tested against the course's secure implementation checklist: authentication, session handling, input validation and logging.</p>
       <h2 id="limits">What it doesn't cover</h2>
@@ -82,11 +82,11 @@
     <div>
       <h2>Send me what's broken.</h2>
       <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a><a class="btn" href="mailto:akashwaris.cybersec@gmail.com">Email me</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">Message me on LinkedIn</a></div>
     </div>
     <ul class="contact-list">
       <li><a href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Upwork <span>profile</span></a></li>
-      <li><a href="mailto:akashwaris.cybersec@gmail.com">Email <span>akashwaris.cybersec@gmail.com</span></a></li>
+      <li><a href="https://tryhackme.com/p/XORgeist" rel="noopener">TryHackMe <span>top 1%</span></a></li>
       <li><a href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">LinkedIn <span>Muhammad Akash Waris</span></a></li>
       <li><a href="https://github.com/waris206" rel="noopener">GitHub <span>waris206</span></a></li>
     </ul>
@@ -99,7 +99,7 @@
 <div class="slide cover"><span class="s-k">Team build</span><h2>Zero Trust WireGuard VPN Control Plane</h2><p style="max-width:70%">An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand.</p><div class="s-foot">Muhammad Akash Waris &middot; Secure Software Design, 2026</div><span class="s-n">1 / 5</span></div>
 <div class="slide"><span class="s-k">The problem</span><h2>Small teams often run WireGuard by copying keys and editing config files by hand.</h2><p style="max-width:80%">Nobody knows who has access, old peers are never removed, and one leaked laptop key opens the network.</p><span class="s-n">2 / 5</span></div>
 <div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow"><div><b>Admin dashboard</b>JWT bearer token</div><div><b>FastAPI + RBAC</b>super_admin, admin, viewer</div><div><b>Service layer</b>users, peers, IP management, logs</div><div><b>WG sync agent</b>wg set and wg-quick</div><div><b>WireGuard server</b>peers added and removed</div></div><span class="s-n">3 / 5</span></div>
-<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul><li>JWT authentication with 15 minute access tokens and TOTP based MFA.</li><li>Account lockout after 5 failed logins, for 30 minutes.</li><li>Role based access control with three roles, and an audit log of every change.</li><li>Automatic IP address management and a sync agent that applies changes to the WireGuard server.</li></ul><span class="s-n">4 / 5</span></div>
+<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul><li>JWT authentication with 15 minute access tokens and TOTP based MFA.</li><li>Account lockout after 5 failed logins, for 30 minutes.</li><li>Role based access control with three roles, and a tamper evident audit log chained with HMAC-SHA256.</li><li>Rate limiting on the API and encrypted storage of secrets.</li></ul><span class="s-n">4 / 5</span></div>
 <div class="slide"><span class="s-k">Results</span><h2>What the tests showed</h2><div class="s-grid"><div><b>5</b><span>failed logins before a 30 minute lockout.</span></div><div><b>3</b><span>roles with separate permissions.</span></div></div><div class="s-foot" style="margin-top:2.4cqi">Source and data: github.com/habib-here/Automated-Zero-Trust-WireGuard-VPN-Control-Plane</div><span class="s-n">5 / 5</span></div>
   </div>
   <div class="deck-nav"><button class="btn btn-sm" type="button" data-prev>Previous</button><button class="btn btn-sm btn-primary" type="button" data-next>Next</button></div>

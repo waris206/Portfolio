@@ -97,11 +97,11 @@ function contactBlock() {
     <div>
       <h2>Send me what's broken.</h2>
       <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a><a class="btn" href="mailto:${site.links.email}">Email me</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a><a class="btn" href="${site.links.linkedin}" rel="noopener">Message me on LinkedIn</a></div>
     </div>
     <ul class="contact-list">
       <li><a href="${site.links.upwork}" rel="noopener">Upwork <span>profile</span></a></li>
-      <li><a href="mailto:${site.links.email}">Email <span>${esc(site.links.email)}</span></a></li>
+      <li><a href="${site.links.tryhackme}" rel="noopener">TryHackMe <span>top 1%</span></a></li>
       <li><a href="${site.links.linkedin}" rel="noopener">LinkedIn <span>Muhammad Akash Waris</span></a></li>
       <li><a href="${site.links.github}" rel="noopener">GitHub <span>waris206</span></a></li>
     </ul>
@@ -198,7 +198,7 @@ ${header(0)}
     <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
     <div class="prose">
       <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
-      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security startup, with two partners. Its first product is ThreatLens, which I built. I also lead the Binary Beasts CTF team.</p>
+      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes. Our paper on it is submitted to the journal Computer Networks, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security startup, with two partners. Its first product is ThreatLens, which I built. I also lead the Binary Beasts CTF team.</p>
       <p>For clients I keep it practical. I find the cause, fix it, show you the proof and write down what changed.</p>
     </div>
   </div>
