@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://waris206.github.io/Portfolio/</loc></url>
 <url><loc>https://waris206.github.io/Portfolio/projects/twinguard/</loc></url>
+<url><loc>https://waris206.github.io/Portfolio/projects/vps-launchkit/</loc></url>
+<url><loc>https://waris206.github.io/Portfolio/projects/branchlink/</loc></url>
+<url><loc>https://waris206.github.io/Portfolio/projects/secure-docker/</loc></url>
+<url><loc>https://waris206.github.io/Portfolio/projects/mailguard/</loc></url>
+<url><loc>https://waris206.github.io/Portfolio/projects/soc-in-a-box/</loc></url>
 <url><loc>https://waris206.github.io/Portfolio/projects/threatlens/</loc></url>
 <url><loc>https://waris206.github.io/Portfolio/projects/hearthguard/</loc></url>
 <url><loc>https://waris206.github.io/Portfolio/projects/zero-trust-vpn/</loc></url>

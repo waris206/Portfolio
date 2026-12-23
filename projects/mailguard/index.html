@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailGuard, Akash Waris</title>
+<meta name="description" content="A DMARC rollout kit that stops people sending email as your domain without breaking the services that send mail for you.">
+<link rel="canonical" href="https://waris206.github.io/Portfolio/projects/mailguard/">
+<meta name="theme-color" content="#0a0d11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MailGuard, Akash Waris">
+<meta property="og:description" content="A DMARC rollout kit that stops people sending email as your domain without breaking the services that send mail for you.">
+<meta property="og:url" content="https://waris206.github.io/Portfolio/projects/mailguard/">
+<meta property="og:image" content="https://waris206.github.io/Portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Akash Waris","jobTitle":"Network and Zero Trust security engineer","url":"https://waris206.github.io/Portfolio/","sameAs":["https://github.com/waris206","https://www.linkedin.com/in/muhammad-akash-waris-cyber","https://www.upwork.com/freelancers/~013695d0869d0cc8f7"],"alumniOf":"FAST NUCES Islamabad"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M9 22 16 9l7 13" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="var(--accent)"/></svg><span>Akash Waris</span></a>
+    <nav class="nav" aria-label="Main"><a href="../../#work" aria-current="page">Work</a><a href="../../#services">Services</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+    <div class="top-actions">
+      <button class="kbd-btn" type="button" data-palette-open aria-label="Search and jump to (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../../#work">Work</a> / MailGuard</div>
+  <div class="p-hero">
+    <span class="mono muted">Lab build</span>
+    <h1 style="margin-top:10px">MailGuard</h1>
+    <p class="lede">A DMARC rollout kit that stops people sending email as your domain without breaking the services that send mail for you.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" type="button" data-open-deck>View the 5 slide brief</button>
+      <a class="btn" href="brief.pdf" download>Download brief (PDF)</a>
+      <a class="btn" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Ask me for a walkthrough</a>
+    </div>
+  </div>
+  <dl class="meta">
+    <div><dt>Status</dt><dd>Lab build, Dec 2026</dd></div>
+    <div><dt>Role</dt><dd>Sole developer</dd></div>
+    <div><dt>Stack</dt><dd>Python, Postfix, OpenDKIM, OpenDMARC, SPF</dd></div>
+    <div><dt>Headline</dt><dd><span class="mono" style="color:var(--accent)">2/2 → 0/2</span> forged CEO emails delivered, before and after</dd></div>
+  </dl>
+  <div class="article">
+    <nav class="toc" aria-label="On this page">
+      <a href="#results">Results</a><a href="#how">Architecture</a><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#tested">Testing</a><a href="#limits">Limits</a>
+    </nav>
+    <div class="prose">
+      <h2 id="results">Results</h2>
+      <table class="results"><tbody><tr><td>14 → 97</td><td>DNS audit score out of 100, before and after the rollout.</td></tr><tr><td>0 / 2</td><td>forged CEO emails delivered at the end, refused with 550 5.7.1. Before, both got through.</td></tr><tr><td>4 / 4</td><td>real emails still delivered, including the newsletter once fixed.</td></tr><tr><td>14</td><td>DNS lookups the old SPF record needed, over the limit of 10.</td></tr></tbody></table>
+      <h2 id="how">Architecture</h2>
+      <div class="sim" data-sim="[{&quot;input&quot;:&quot;forged mail \&quot;from\&quot; the CEO&quot;,&quot;path&quot;:3,&quot;verdict&quot;:&quot;REJECTED&quot;,&quot;tone&quot;:&quot;revoke&quot;,&quot;why&quot;:&quot;Fails DMARC under p=reject: 550 5.7.1&quot;},{&quot;input&quot;:&quot;real mail from the office server&quot;,&quot;path&quot;:3,&quot;verdict&quot;:&quot;DELIVERED&quot;,&quot;tone&quot;:&quot;allow&quot;,&quot;why&quot;:&quot;SPF and DKIM both pass and align&quot;},{&quot;input&quot;:&quot;newsletter, before its DKIM was fixed&quot;,&quot;path&quot;:3,&quot;verdict&quot;:&quot;BOUNCED&quot;,&quot;tone&quot;:&quot;step&quot;,&quot;why&quot;:&quot;Why you monitor first: it signed as the platform, not the domain&quot;}]">
+        <div class="sim-head"><span>Example emails at the receiver <em>simulation</em></span><span class="sim-ctl"><button class="icon-btn sm" type="button" data-sim-pause aria-pressed="false" aria-label="Pause the simulation"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button class="btn btn-sm" type="button" data-sim-next>Next example</button></span></div>
+        <div class="pipeline"><div class="stage"><b>Sender</b><span>office server or newsletter</span></div><div class="stage"><b>SPF</b><span>is this server allowed?</span></div><div class="stage"><b>DKIM</b><span>is the signature the domain's?</span></div><div class="stage key"><b>DMARC policy</b><span>none, then reject</span></div><i class="sim-dot" aria-hidden="true"></i></div>
+        <div class="sim-run" aria-live="polite"><div class="sim-in mono" data-sim-in></div><div class="sim-out"><b class="sim-verdict" data-sim-verdict></b><span data-sim-why></span></div></div>
+        <ol class="sim-list"><li><span class="mono">forged mail &quot;from&quot; the CEO</span> <b class="t-revoke">REJECTED</b> <span class="muted">Fails DMARC under p=reject: 550 5.7.1</span></li><li><span class="mono">real mail from the office server</span> <b class="t-allow">DELIVERED</b> <span class="muted">SPF and DKIM both pass and align</span></li><li><span class="mono">newsletter, before its DKIM was fixed</span> <b class="t-step">BOUNCED</b> <span class="muted">Why you monitor first: it signed as the platform, not the domain</span></li></ol>
+      </div>
+      <h2 id="problem">The problem</h2>
+      <p>Without SPF, DKIM and DMARC, anyone can send email as your exact address. But switching DMARC to reject too early bounces your own newsletters and tools.</p><p>The safe path is to monitor first, read the reports and fix each real sender before enforcing.</p>
+      <h2 id="built">What I built</h2>
+      <ul><li>An audit of SPF, DKIM, DMARC, MX, MTA-STS and TLS-RPT with a score and a plain answer to whether your address can be forged.</li><li>A rollout planner that turns a short list of senders into DNS records per stage, a dated calendar, checks and rollback records.</li><li>A reader for DMARC aggregate reports from Google, Microsoft, Yahoo and others that labels each source as yours, forwarding or forgery.</li><li>A five node mail lab that sends the same messages through four rollout stages.</li></ul>
+      <h2 id="tested">Testing</h2>
+      <p>The lab ran a DNS server, the company mail server, a newsletter platform, a receiver that enforces DMARC like Gmail and Outlook, and an attacker. It showed that jumping straight to reject bounced the newsletter, which monitoring caught and fixed first.</p>
+      <h2 id="limits">Limits</h2>
+      <ul class="limits"><li>DKIM selectors are guessed in a live audit unless you pass yours.</li></ul>
+      <h2>Good questions to ask me</h2><ol><li>Why a perfect DNS score can still bounce your own newsletter.</li></ol>
+      <p class="muted">Source is private. Evidence and a walkthrough are available on request.</p>
+      <h2>Stack</h2>
+      <ul class="tags"><li>Python</li><li>Postfix</li><li>OpenDKIM</li><li>OpenDMARC</li><li>SPF</li><li>DMARC</li><li>Docker</li></ul>
+    </div>
+  </div>
+  <div class="next"><a href="../../#work"><small>Back</small><b>All work</b></a><a href="../soc-in-a-box/" style="text-align:right"><small>Next project</small><b>SOC in a Box</b></a></div>
+</div>
+<section id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div>
+      <h2>Have a server or network problem?</h2>
+      <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">Message me on LinkedIn</a></div>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Upwork <span>profile</span></a></li>
+      <li><a href="https://tryhackme.com/p/XORgeist" rel="noopener">TryHackMe <span>top 1%</span></a></li>
+      <li><a href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">LinkedIn <span>Muhammad Akash Waris</span></a></li>
+      <li><a href="https://github.com/waris206" rel="noopener">GitHub <span>waris206</span></a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<div class="deck" role="dialog" aria-modal="true" aria-label="MailGuard, five slide brief">
+  <div class="deck-bar"><span>MailGuard &middot; brief</span><span data-count>1 / 5</span><span style="display:flex;gap:8px"><button class="btn btn-sm" type="button" data-print-deck>Save as PDF</button><button class="btn btn-sm" type="button" data-close>Close</button></span></div>
+  <div class="deck-stage">
+<div class="slide cover"><span class="s-k">Lab build</span><h2>MailGuard</h2><p style="max-width:70%">A DMARC rollout kit that stops people sending email as your domain without breaking the services that send mail for you.</p><div class="s-foot">Muhammad Akash Waris &middot; Lab build, Dec 2026</div><span class="s-n">1 / 5</span></div>
+<div class="slide"><span class="s-k">The problem</span><h2>Without SPF, DKIM and DMARC, anyone can send email as your exact address.</h2><p style="max-width:80%">But switching DMARC to reject too early bounces your own newsletters and tools. The safe path is to monitor first, read the reports and fix each real sender before enforcing.</p><span class="s-n">2 / 5</span></div>
+<div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow"><div><b>Sender</b>office server or newsletter</div><div><b>SPF</b>is this server allowed?</div><div><b>DKIM</b>is the signature the domain's?</div><div><b>DMARC policy</b>none, then reject</div></div><span class="s-n">3 / 5</span></div>
+<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul><li>An audit of SPF, DKIM, DMARC, MX, MTA-STS and TLS-RPT with a score and a plain answer to whether your address can be forged.</li><li>A rollout planner that turns a short list of senders into DNS records per stage, a dated calendar, checks and rollback records.</li><li>A reader for DMARC aggregate reports from Google, Microsoft, Yahoo and others that labels each source as yours, forwarding or forgery.</li><li>A five node mail lab that sends the same messages through four rollout stages.</li></ul><span class="s-n">4 / 5</span></div>
+<div class="slide"><span class="s-k">Results</span><h2>Measured outcomes</h2><div class="s-grid"><div><b>14 → 97</b><span>DNS audit score out of 100, before and after the rollout.</span></div><div><b>0 / 2</b><span>forged CEO emails delivered at the end, refused with 550 5.7.1. Before, both got through.</span></div><div><b>4 / 4</b><span>real emails still delivered, including the newsletter once fixed.</span></div></div><div class="s-foot" style="margin-top:2.4cqi">Source is private. Evidence and a walkthrough are available on request.</div><span class="s-n">5 / 5</span></div>
+  </div>
+  <div class="deck-nav"><button class="btn btn-sm" type="button" data-prev>Previous</button><button class="btn btn-sm btn-primary" type="button" data-next>Next</button></div>
+</div>
+<div class="palette" data-palette hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search and jump to">
+    <div class="palette-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search projects, sections and links" aria-label="Search" autocomplete="off" spellcheck="false" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list"><kbd>Esc</kbd></div>
+    <ul class="palette-list" id="palette-list" role="listbox" data-palette-list></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>/</kbd> or <kbd>Ctrl K</kbd> anywhere</span></div>
+  </div>
+</div>
+<script type="application/json" id="palette-data">[{"t":"Selected work","k":"Section","h":"../../#work"},{"t":"Try the trust engine","k":"Section","h":"../../#playground"},{"t":"Measured results","k":"Section","h":"../../#proof"},{"t":"Services","k":"Section","h":"../../#services"},{"t":"Tools and labs","k":"Section","h":"../../#tools"},{"t":"Experience","k":"Section","h":"../../#experience"},{"t":"About and certifications","k":"Section","h":"../../#about"},{"t":"Contact","k":"Section","h":"../../#contact"},{"t":"Certus TwinGuard","k":"Case study","h":"../../projects/twinguard/","d":"Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision."},{"t":"VPS LaunchKit","k":"Case study","h":"../../projects/vps-launchkit/","d":"One Ansible run takes a rushed Ubuntu server to a hardened, monitored, backed-up web host, then audits and port-scans itself to prove it."},{"t":"BranchLink","k":"Case study","h":"../../projects/branchlink/","d":"Two offices joined by a WireGuard site to site VPN, with separate staff, server and guest networks, all generated from one short YAML file and proven rule by rule."},{"t":"Secure Docker Deploy Stack","k":"Case study","h":"../../projects/secure-docker/","d":"A typical 'it works on my machine' Docker Compose app, attacked and then rebuilt so every attack path is closed, plus a tool that finds the same problems in your own stack."},{"t":"MailGuard","k":"Case study","h":"../../projects/mailguard/","d":"A DMARC rollout kit that stops people sending email as your domain without breaking the services that send mail for you."},{"t":"SOC in a Box","k":"Case study","h":"../../projects/soc-in-a-box/","d":"A small business monitoring stack on Wazuh with 21 custom detections mapped to MITRE ATT&CK, each one tested against real attack traffic."},{"t":"ThreatLens","k":"Case study","h":"../../projects/threatlens/","d":"VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it."},{"t":"HearthGuard","k":"Case study","h":"../../projects/hearthguard/","d":"An MCP server that investigates suspicious smart home activity like an analyst would, and proposes a response only after a human confirms."},{"t":"Zero Trust WireGuard VPN Control Plane","k":"Case study","h":"../../projects/zero-trust-vpn/","d":"An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand."},{"t":"Defense in Depth Network","k":"Case study","h":"../../projects/defense-in-depth/","d":"A segmented enterprise network in GNS3 with a firewall, WAF, malware scanning gateway, VPN zone and full traffic visibility."},{"t":"Mini Tor","k":"Case study","h":"../../projects/mini-tor/","d":"A chat app that routes messages through three onion routing relays in Docker, with end to end encryption and a live attack simulator."},{"t":"NetGuard Audit Toolkit","k":"Source","h":"https://github.com/waris206/Netguard-audit-toolkit","x":1},{"t":"WebTrust Security Snapshot","k":"Source","h":"https://github.com/waris206/WebTrust-Security-Snapshot","x":1},{"t":"Email Security Analyzer","k":"Source","h":"https://github.com/waris206/Email-Security-Analyzer","x":1},{"t":"PromptShield Test Bench","k":"Source","h":"https://github.com/waris206/PromptShield","x":1},{"t":"SSD TRIM Recovery","k":"Source","h":"https://github.com/Abdullah-Noman56/SSD-Trim-Recovery","x":1},{"t":"Applied Network Security labs","k":"Source","h":"https://github.com/waris206/Applied-Network-Security","x":1},{"t":"Binary Beasts CTF writeups","k":"Source","h":"https://github.com/waris206/Binary_Beasts-CTF-Writeups","x":1},{"t":"Hire me on Upwork","k":"Link","h":"https://www.upwork.com/freelancers/~013695d0869d0cc8f7","x":1},{"t":"GitHub profile","k":"Link","h":"https://github.com/waris206","x":1},{"t":"LinkedIn","k":"Link","h":"https://www.linkedin.com/in/muhammad-akash-waris-cyber","x":1},{"t":"TryHackMe profile","k":"Link","h":"https://tryhackme.com/p/XORgeist","x":1},{"t":"VulnFox","k":"Link","h":"https://vulnfox.com/","x":1},{"t":"Switch light or dark theme","k":"Action","a":"theme"}]</script>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Muhammad Akash Waris. Lab and course builds are personal or team projects, not client work.</span>
+    <span><a href="https://github.com/waris206" rel="noopener">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">LinkedIn</a> &nbsp; <a href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Upwork</a></span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

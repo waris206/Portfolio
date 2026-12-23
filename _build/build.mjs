@@ -290,7 +290,7 @@ function slides(p) {
     })(),
     `<div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow">${p.flow.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join("")}</div>${n(3)}</div>`,
     `<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul>${p.built.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${n(4)}</div>`,
-    `<div class="slide"><span class="s-k">Results</span><h2>Measured outcomes</h2><div class="s-grid">${r3.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><div class="s-foot" style="margin-top:2.4cqi">Source and data: ${esc(p.repo.replace("https://", ""))}</div>${n(5)}</div>`,
+    `<div class="slide"><span class="s-k">Results</span><h2>Measured outcomes</h2><div class="s-grid">${r3.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><div class="s-foot" style="margin-top:2.4cqi">${p.repo ? `Source and data: ${esc(p.repo.replace("https://", ""))}` : esc(p.privateNote)}</div>${n(5)}</div>`,
   ].join("\n");
 }
 
@@ -310,7 +310,7 @@ ${header(2, "Work")}
     <div class="cta-row">
       <button class="btn btn-primary" type="button" data-open-deck>View the 5 slide brief</button>
       <a class="btn" href="brief.pdf" download>Download brief (PDF)</a>
-      <a class="btn" href="${p.repo}" rel="noopener">Source on GitHub</a>
+      ${p.repo ? `<a class="btn" href="${p.repo}" rel="noopener">Source on GitHub</a>` : `<a class="btn" href="${site.links.upwork}" rel="noopener">Ask me for a walkthrough</a>`}
     </div>
   </div>
   <dl class="meta">
@@ -342,6 +342,7 @@ ${header(2, "Work")}
       <h2 id="limits">Limits</h2>
       <ul class="limits">${p.limits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
       ${p.ask ? `<h2>Good questions to ask me</h2><ol>${p.ask.map((b) => `<li>${esc(b)}</li>`).join("")}</ol>` : ""}
+      ${p.privateNote ? `<p class="muted">${esc(p.privateNote)}</p>` : ""}
       <h2>Stack</h2>
       ${tags(p.stack)}
     </div>

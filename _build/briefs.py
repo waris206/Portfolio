@@ -83,7 +83,7 @@ for p in data["projects"]:
         c.setFont("Mono", 30); c.setFillColor(ACC); c.drawString(x, 258, fig)
         para(c, what, x, 232, cw - 6, size=12.5)
     c.setFont("Mono", 10); c.setFillColor(FAINT)
-    c.drawString(M, 74, "Source and data: " + p["repo"].replace("https://", ""))
+    c.drawString(M, 74, ("Source and data: " + p["repo"].replace("https://", "")) if p.get("repo") else p.get("privateNote", ""))
     c.showPage()
     c.save()
     print("wrote", os.path.relpath(out, ROOT))
