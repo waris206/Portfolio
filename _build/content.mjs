@@ -65,6 +65,7 @@ export const services = [
 export const projects = [
   {
     slug: "twinguard",
+    topics: ["zero-trust","iot","crypto"],
     featured: true,
     name: "Certus TwinGuard",
     kind: "Final year research project",
@@ -120,6 +121,7 @@ export const projects = [
   },
   {
     slug: "threatlens",
+    topics: ["malware"],
     name: "ThreatLens",
     kind: "VulnFox product, private preview",
     pitch: "VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.",
@@ -160,6 +162,7 @@ export const projects = [
   },
   {
     slug: "hearthguard",
+    topics: ["iot","zero-trust"],
     name: "HearthGuard",
     kind: "Hackathon build",
     pitch: "An MCP server that investigates suspicious smart home activity like an analyst would, and proposes a response only after a human confirms.",
@@ -194,6 +197,7 @@ export const projects = [
   },
   {
     slug: "zero-trust-vpn",
+    topics: ["zero-trust","network"],
     name: "Zero Trust WireGuard VPN Control Plane",
     kind: "Team build",
     pitch: "An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand.",
@@ -229,6 +233,7 @@ export const projects = [
   },
   {
     slug: "defense-in-depth",
+    topics: ["network"],
     name: "Defense in Depth Network",
     kind: "Lab build",
     pitch: "A segmented enterprise network in GNS3 with a firewall, WAF, malware scanning gateway, VPN zone and full traffic visibility.",
@@ -263,6 +268,7 @@ export const projects = [
   },
   {
     slug: "mini-tor",
+    topics: ["crypto","network"],
     name: "Mini Tor",
     kind: "Team build",
     pitch: "A chat app that routes messages through three onion routing relays in Docker, with end to end encryption and a live attack simulator.",
@@ -290,6 +296,15 @@ export const projects = [
     limits: ["A single directory authority, so it is a teaching model rather than a real anonymity network."],
     ask: ["Why per hop MACs matter even when the payload is already encrypted."],
   },
+];
+
+export const topics = [
+  ["all", "All"],
+  ["zero-trust", "Zero Trust"],
+  ["network", "Networks and VPN"],
+  ["iot", "IoT and smart home"],
+  ["crypto", "Cryptography"],
+  ["malware", "Malware and forensics"],
 ];
 
 export const tools = [

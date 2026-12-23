@@ -75,18 +75,177 @@
     }
     for (var k = 0; k < 5; k++) { feed.appendChild(row(events[k], (5 - k) * 7)); }
     i = 5;
-    if (!reduce) {
+    var paused = reduce;
+    var toggle = document.querySelector("[data-feed-toggle]");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.setAttribute("aria-label", paused ? "Play the feed" : "Pause the feed");
+      toggle.addEventListener("click", function () {
+        paused = !paused;
+        toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+        toggle.setAttribute("aria-label", paused ? "Play the feed" : "Pause the feed");
+      });
+    }
+    if (true) {
       setInterval(function () {
-        if (document.hidden) return;
+        if (document.hidden || paused) return;
         feed.insertBefore(row(events[i % events.length], 0), feed.firstChild);
         i++;
         while (feed.children.length > 7) feed.removeChild(feed.lastChild);
       }, 2600);
-    } else {
-      // static order, newest first
+    }
+    if (reduce) {
       var kids = Array.prototype.slice.call(feed.children).reverse();
       kids.forEach(function (c) { feed.appendChild(c); });
     }
+  }
+
+
+  // ---- Trust playground: a simplified, deterministic version of the TwinGuard decision rule ----
+  var pg = document.querySelector("[data-pg]");
+  if (pg) {
+    var $ = function (sel) { return document.querySelector(sel); };
+    var out = { req: $("[data-pg-req]"), verdict: $("[data-pg-verdict]"), fill: $("[data-pg-fill]"), mark: $("[data-pg-mark]"), score: $("[data-pg-score]"), need: $("[data-pg-need]"), why: $("[data-pg-why]") };
+    var WHO = { owner: [0.9, "owner's phone", "Owner's enrolled phone"], guest: [0.65, "guest's tablet", "Guest device with limited rights"], unknown: [0.15, "unknown laptop", "Device not enrolled in the home"] };
+    var ACT = { low: [0.4, "read thermostat", "low"], mid: [0.6, "open garage", "medium"], high: [0.8, "unlock front-door", "high"] };
+    function decide(v) {
+      var w = WHO[v.who], a = ACT[v.act], score = w[0], why = [], forced = null;
+      why.push([w[2], "+" + w[0].toFixed(2), "up"]);
+      if (!v.known) { score -= 0.2; why.push(["Request from an unfamiliar network", "\u22120.20", "down"]); }
+      if (v.who !== "owner" && !v.occupied && a[2] !== "low") { score -= 0.25; why.push(["Nobody is home to vouch for a guest or new device", "\u22120.25", "down"]); }
+      if (v.occupied && v.who === "owner") { score += 0.05; why.push(["Owner's request matches someone being home", "+0.05", "up"]); }
+      if (!v.fresh) {
+        if (a[2] === "high") { forced = "step"; why.push(["Sensors are stale, so the lock can't be checked against the home", "rule: step-up", "rule"]); }
+        else { score -= 0.1; why.push(["Sensor readings are stale", "\u22120.10", "down"]); }
+      }
+      if (v.armed && a[2] !== "low") {
+        if (v.who === "owner") { if (forced !== "revoke") forced = "step"; why.push(["Alarm is armed, so the owner must re-authenticate", "rule: step-up", "rule"]); }
+        else { forced = "revoke"; why.push(["Alarm is armed and the device is not the owner's", "rule: revoke", "rule"]); }
+      }
+      score = Math.max(0, Math.min(1, score));
+      var need = a[0], verdict;
+      if (forced === "revoke") verdict = "revoke";
+      else if (score >= need) verdict = forced || "allow";
+      else if (score >= need - 0.2) verdict = "step";
+      else verdict = "revoke";
+      if (!forced) why.push([verdict === "allow" ? "Trust clears the bar for a " + a[2] + " criticality action" : verdict === "step" ? "Close to the bar, so ask for a second factor" : "Too far below the bar for a " + a[2] + " criticality action", "need " + need.toFixed(2), verdict === "allow" ? "up" : verdict === "step" ? "rule" : "down"]);
+      return { verdict: verdict, score: score, need: need, why: why, req: w[1].replace(/ /g, ".").replace("'s", "") + " \u2192 " + a[1] };
+    }
+    var LBL = { allow: "ALLOW", step: "STEP-UP", revoke: "REVOKE" };
+    var COL = { allow: "var(--allow)", step: "var(--step)", revoke: "var(--revoke)" };
+    function render() {
+      var f = new FormData(pg);
+      var r = decide({ who: f.get("who"), act: f.get("act"), occupied: !!f.get("occupied"), fresh: !!f.get("fresh"), known: !!f.get("known"), armed: !!f.get("armed") });
+      out.req.textContent = r.req;
+      out.verdict.textContent = LBL[r.verdict];
+      out.verdict.className = "pg-verdict " + r.verdict;
+      out.fill.style.width = Math.round(r.score * 100) + "%";
+      out.fill.style.background = COL[r.verdict];
+      out.mark.style.left = "calc(" + Math.round(r.need * 100) + "% - 1px)";
+      out.score.textContent = r.score.toFixed(2);
+      out.need.textContent = r.need.toFixed(2);
+      out.why.innerHTML = "";
+      r.why.forEach(function (x) {
+        var li = document.createElement("li");
+        var t = document.createElement("span"); t.textContent = x[0];
+        var b = document.createElement("b"); b.className = x[2]; b.textContent = x[1];
+        li.appendChild(t); li.appendChild(b); out.why.appendChild(li);
+      });
+    }
+    pg.addEventListener("change", render);
+    pg.addEventListener("submit", function (e) { e.preventDefault(); });
+    render();
+  }
+
+  // ---- Project filters ----
+  var filters = document.querySelector("[data-filters]");
+  if (filters) {
+    var work = document.querySelector("[data-work]");
+    var empty = document.querySelector("[data-empty]");
+    filters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-topic]");
+      if (!btn) return;
+      var t = btn.getAttribute("data-topic"), shown = 0;
+      filters.querySelectorAll("[data-topic]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      work.classList.toggle("filtered", t !== "all");
+      work.querySelectorAll(".card").forEach(function (c) {
+        var on = t === "all" || (" " + c.getAttribute("data-topics") + " ").indexOf(" " + t + " ") > -1;
+        c.classList.toggle("is-hidden", !on);
+        if (on) { shown++; c.classList.add("in"); }
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+
+  // ---- Card spotlight follows the pointer ----
+  document.querySelectorAll(".card").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // ---- Command palette ----
+  var pal = document.querySelector("[data-palette]");
+  var dataEl = document.getElementById("palette-data");
+  if (pal && dataEl) {
+    var cmds = []; try { cmds = JSON.parse(dataEl.textContent); } catch (e) {}
+    var input = pal.querySelector("[data-palette-input]");
+    var list = pal.querySelector("[data-palette-list]");
+    var items = [], sel = 0, lastFocus = null;
+    function score(c, q) {
+      if (!q) return 1;
+      var hay = (c.t + " " + c.k + " " + (c.d || "")).toLowerCase(), words = q.toLowerCase().split(/\s+/).filter(Boolean), s = 0;
+      for (var i = 0; i < words.length; i++) { var at = hay.indexOf(words[i]); if (at < 0) return 0; s += at === 0 ? 3 : c.t.toLowerCase().indexOf(words[i]) > -1 ? 2 : 1; }
+      return s;
+    }
+    function draw() {
+      var q = input.value.trim();
+      items = cmds.map(function (c) { return [score(c, q), c]; }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+      sel = Math.min(sel, Math.max(0, items.length - 1));
+      list.innerHTML = "";
+      if (!items.length) { var n = document.createElement("li"); n.className = "none"; n.textContent = "Nothing matches. Try \u201cvpn\u201d, \u201czero trust\u201d or \u201chire\u201d."; list.appendChild(n); input.removeAttribute("aria-activedescendant"); return; }
+      items.forEach(function (c, i) {
+        var li = document.createElement("li");
+        li.id = "pal-" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", i === sel ? "true" : "false");
+        var b = document.createElement("b"); b.textContent = c.t; li.appendChild(b);
+        var k = document.createElement("i"); k.textContent = c.k; li.appendChild(k);
+        if (c.d) { var d = document.createElement("small"); d.textContent = c.d; li.appendChild(d); }
+        li.addEventListener("mousemove", function () { if (sel !== i) { sel = i; mark(); } });
+        li.addEventListener("click", function () { run(c); });
+        list.appendChild(li);
+      });
+      input.setAttribute("aria-activedescendant", "pal-" + sel);
+    }
+    function mark() {
+      list.querySelectorAll("[role=option]").forEach(function (li, i) { li.setAttribute("aria-selected", i === sel ? "true" : "false"); });
+      var cur = document.getElementById("pal-" + sel);
+      if (cur) { cur.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", cur.id); }
+    }
+    function open() { lastFocus = document.activeElement; pal.hidden = false; input.value = ""; sel = 0; draw(); input.focus(); document.body.style.overflow = "hidden"; }
+    function close() { pal.hidden = true; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    function run(c) {
+      close();
+      if (c.a === "theme") { if (themeBtn) themeBtn.click(); return; }
+      if (c.x) { window.open(c.h, "_blank", "noopener"); return; }
+      window.location.href = c.h;
+    }
+    document.querySelectorAll("[data-palette-open]").forEach(function (b) { b.addEventListener("click", open); });
+    pal.addEventListener("mousedown", function (e) { if (e.target === pal) close(); });
+    input.addEventListener("input", function () { sel = 0; draw(); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (items.length) { sel = (sel + 1) % items.length; mark(); } }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (items.length) { sel = (sel - 1 + items.length) % items.length; mark(); } }
+      else if (e.key === "Enter") { e.preventDefault(); if (items[sel]) run(items[sel]); }
+      else if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") { e.preventDefault(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
+      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pal.hidden ? open() : close(); }
+      else if (e.key === "/" && !typing && pal.hidden && !document.body.classList.contains("deck-open")) { e.preventDefault(); open(); }
+    });
   }
 
   // Five-slide brief

@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, proof, services, projects, tools, experience, education, certs } from "./content.mjs";
+import { site, proof, services, projects, tools, experience, education, certs, topics } from "./content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -11,6 +11,8 @@ const year = new Date().getFullYear();
 const icons = {
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
 };
 
@@ -68,6 +70,7 @@ function header(depth, current, base) {
     <a class="brand" href="${up}">${mark}<span>${esc(site.name)}</span></a>
     <nav class="nav" aria-label="Main">${nav.map(([l, h]) => `<a href="${h}"${current === l ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
     <div class="top-actions">
+      <button class="kbd-btn" type="button" data-palette-open aria-label="Search and jump to (Ctrl K)">${icons.search}<span>Search</span><kbd>Ctrl K</kbd></button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">${icons.sun}</button>
       <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">${icons.menu}</button>
       <a class="btn btn-primary btn-sm" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a>
@@ -76,9 +79,33 @@ function header(depth, current, base) {
 </header>`;
 }
 
+function palette(up) {
+  const home = up || "./";
+  const cmds = [
+    ...[["Selected work", "work"], ["Try the trust engine", "playground"], ["Measured results", "proof"], ["What I take on", "services"], ["Tools and labs", "tools"], ["Experience", "experience"], ["About and certifications", "about"], ["Contact", "contact"]].map(([t, id]) => ({ t, k: "Section", h: `${home}#${id}` })),
+    ...projects.map((p) => ({ t: p.name, k: "Case study", h: `${up}projects/${p.slug}/`, d: p.pitch })),
+    ...tools.map((x) => ({ t: x.name, k: "Source", h: x.repo, x: 1 })),
+    { t: "Hire me on Upwork", k: "Link", h: site.links.upwork, x: 1 },
+    { t: "GitHub profile", k: "Link", h: site.links.github, x: 1 },
+    { t: "LinkedIn", k: "Link", h: site.links.linkedin, x: 1 },
+    { t: "TryHackMe profile", k: "Link", h: site.links.tryhackme, x: 1 },
+    { t: "VulnFox", k: "Link", h: site.links.vulnfox, x: 1 },
+    { t: "Switch light or dark theme", k: "Action", a: "theme" },
+  ];
+  return `<div class="palette" data-palette hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search and jump to">
+    <div class="palette-in">${icons.search}<input type="text" placeholder="Search projects, sections and links" aria-label="Search" autocomplete="off" spellcheck="false" data-palette-input role="combobox" aria-expanded="true" aria-controls="palette-list"><kbd>Esc</kbd></div>
+    <ul class="palette-list" id="palette-list" role="listbox" data-palette-list></ul>
+    <div class="palette-foot"><span><kbd>\u2191</kbd><kbd>\u2193</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>/</kbd> or <kbd>Ctrl K</kbd> anywhere</span></div>
+  </div>
+</div>
+<script type="application/json" id="palette-data">${JSON.stringify(cmds).replace(/</g, "\\u003c")}</script>`;
+}
+
 function footer(depth, base) {
   const up = base ?? "../".repeat(depth);
-  return `<footer class="foot">
+  return `${palette(up)}
+<footer class="foot">
   <div class="wrap">
     <span>&copy; ${year} ${esc(site.fullName)}. Lab and course builds are personal or team projects, not client work.</span>
     <span><a href="${site.links.github}" rel="noopener">GitHub</a> &nbsp; <a href="${site.links.linkedin}" rel="noopener">LinkedIn</a> &nbsp; <a href="${site.links.upwork}" rel="noopener">Upwork</a></span>
@@ -132,9 +159,9 @@ ${header(0)}
   </div>
   <div class="console">
     <p class="sr">Simulated feed of access decisions, modelled on the TwinGuard trust engine.</p>
-    <div class="console-head"><b>trust-engine</b><span>ALLOW &middot; STEP-UP &middot; REVOKE</span></div>
+    <div class="console-head"><b>trust-engine</b><span class="console-ctl"><span>ALLOW &middot; STEP-UP &middot; REVOKE</span><button class="icon-btn sm" type="button" data-feed-toggle aria-pressed="false" aria-label="Pause the feed">${icons.pause}</button></span></div>
     <div class="console-body" data-feed aria-hidden="true"></div>
-    <div class="console-foot">Simulated feed, modelled on the decision engine in <a href="projects/twinguard/">TwinGuard</a></div>
+    <div class="console-foot">Simulated feed, modelled on <a href="projects/twinguard/">TwinGuard</a>. <a href="#playground">Try it yourself</a></div>
   </div>
 </div></section>
 
@@ -145,10 +172,43 @@ ${header(0)}
   </tbody></table>
 </div></section>
 
+<section id="playground"><div class="wrap">
+  <div class="sec-head"><div><h2>Try the trust engine</h2><p>Zero Trust means every request is checked against what is happening right now. Change the situation and watch the decision change. This is a simplified version of the rule in TwinGuard.</p></div></div>
+  <div class="playground reveal">
+    <form class="pg-controls" data-pg>
+      <fieldset><legend>Who is asking</legend><div class="seg">
+        <label><input type="radio" name="who" value="owner" checked><span>Owner's phone</span></label>
+        <label><input type="radio" name="who" value="guest"><span>Guest's tablet</span></label>
+        <label><input type="radio" name="who" value="unknown"><span>Unknown laptop</span></label>
+      </div></fieldset>
+      <fieldset><legend>What they want</legend><div class="seg">
+        <label><input type="radio" name="act" value="low" checked><span>Read thermostat</span></label>
+        <label><input type="radio" name="act" value="mid"><span>Open garage</span></label>
+        <label><input type="radio" name="act" value="high"><span>Unlock front door</span></label>
+      </div></fieldset>
+      <fieldset><legend>What the home says</legend><div class="toggles">
+        <label class="tg"><input type="checkbox" name="occupied" checked><span>Someone is home</span></label>
+        <label class="tg"><input type="checkbox" name="fresh" checked><span>Sensor readings are fresh</span></label>
+        <label class="tg"><input type="checkbox" name="known" checked><span>Request from a known network</span></label>
+        <label class="tg"><input type="checkbox" name="armed"><span>Alarm is armed</span></label>
+      </div></fieldset>
+    </form>
+    <div class="pg-out" aria-live="polite">
+      <div class="pg-req mono" data-pg-req></div>
+      <div class="pg-verdict" data-pg-verdict>ALLOW</div>
+      <div class="pg-meter"><div class="pg-fill" data-pg-fill></div><div class="pg-mark" data-pg-mark></div></div>
+      <div class="pg-scale mono"><span>trust <b data-pg-score>0.90</b></span><span>needed <b data-pg-need>0.40</b></span></div>
+      <ul class="pg-why" data-pg-why></ul>
+      <p class="pg-note">The real engine fuses evidence from devices, behaviour and sensors, and holds the lock until it decides. <a href="projects/twinguard/">See how TwinGuard works</a></p>
+    </div>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
-  <div class="sec-head"><div><h2>Selected work</h2><p>Research, lab and team builds. Each one has a case study and a five slide brief you can download as a PDF.</p></div></div>
-  <div class="work">
-    <a class="card feature reveal" href="projects/${featured.slug}/">
+  <div class="sec-head"><div><h2>Selected work</h2><p>Research, product, lab and team builds. Each one has a case study and a five slide brief you can download as a PDF.</p></div></div>
+  <div class="chips" role="group" aria-label="Filter projects" data-filters>${topics.map(([k, l], i) => `<button type="button" class="chip" data-topic="${k}" aria-pressed="${i === 0}">${esc(l)}<span class="n">${k === "all" ? projects.length : projects.filter((p) => p.topics.includes(k)).length}</span></button>`).join("")}</div>
+  <div class="work" data-work>
+    <a class="card feature reveal" href="projects/${featured.slug}/" data-topics="${featured.topics.join(" ")}">
       <div>
         <span class="kind">${esc(featured.kind)}</span>
         <h3>${esc(featured.name)}</h3>
@@ -160,7 +220,7 @@ ${header(0)}
     </a>
     ${rest
       .map(
-        (p) => `<a class="card reveal" href="projects/${p.slug}/">
+        (p) => `<a class="card reveal" href="projects/${p.slug}/" data-topics="${p.topics.join(" ")}">
       <span class="kind">${esc(p.kind)}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.pitch)}</p>
@@ -170,6 +230,7 @@ ${header(0)}
       )
       .join("\n    ")}
   </div>
+  <p class="empty muted" data-empty hidden>No projects in this group yet.</p>
 </div></section>
 
 <section id="tools" style="padding-top:20px"><div class="wrap">
