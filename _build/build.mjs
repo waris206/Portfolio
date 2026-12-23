@@ -16,8 +16,8 @@ const icons = {
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M9 22 16 9l7 13" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="var(--accent)"/></svg>`;
 
-function head({ title, description, path, depth }) {
-  const up = "../".repeat(depth);
+function head({ title, description, path, depth, base }) {
+  const up = base ?? "../".repeat(depth);
   const canonical = site.url + path;
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -37,8 +37,9 @@ function head({ title, description, path, depth }) {
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${up}assets/site.css">
-<script>try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Person",
@@ -51,9 +52,9 @@ function head({ title, description, path, depth }) {
 </head>`;
 }
 
-function header(depth, current) {
-  const up = depth ? "../".repeat(depth) : "./";
-  const sec = depth ? up : "";
+function header(depth, current, base) {
+  const up = base ?? (depth ? "../".repeat(depth) : "./");
+  const sec = base ?? (depth ? up : "");
   const nav = [
     ["Work", `${sec}#work`],
     ["Services", `${sec}#services`],
@@ -75,8 +76,8 @@ function header(depth, current) {
 </header>`;
 }
 
-function footer(depth) {
-  const up = "../".repeat(depth);
+function footer(depth, base) {
+  const up = base ?? "../".repeat(depth);
   return `<footer class="foot">
   <div class="wrap">
     <span>&copy; ${year} ${esc(site.fullName)}. Lab and course builds are personal or team projects, not client work.</span>
@@ -95,7 +96,7 @@ function contactBlock() {
   <div class="contact reveal">
     <div>
       <h2>Send me what's broken.</h2>
-      <p>Tell me your OS, what you are trying to do and the error you see. I reply with what I think is wrong and how I would fix it, usually within a few hours.</p>
+      <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
       <div class="cta-row"><a class="btn btn-primary" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a><a class="btn" href="mailto:${site.links.email}">Email me</a></div>
     </div>
     <ul class="contact-list">
@@ -129,7 +130,8 @@ ${header(0)}
       <div><dt>Study</dt><dd>BS Cyber Security, FAST NUCES, 2027</dd></div>
     </dl>
   </div>
-  <div class="console" role="img" aria-label="Simulated feed of access decisions, modelled on the TwinGuard trust engine">
+  <div class="console">
+    <p class="sr">Simulated feed of access decisions, modelled on the TwinGuard trust engine.</p>
     <div class="console-head"><b>trust-engine</b><span>ALLOW &middot; STEP-UP &middot; REVOKE</span></div>
     <div class="console-body" data-feed aria-hidden="true"></div>
     <div class="console-foot">Simulated feed, modelled on the decision engine in <a href="projects/twinguard/">TwinGuard</a></div>
@@ -196,7 +198,7 @@ ${header(0)}
     <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
     <div class="prose">
       <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
-      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. I co-founded VulnFox, and I lead the Binary Beasts CTF team.</p>
+      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security company, and I lead the Binary Beasts CTF team.</p>
       <p>For clients I keep it practical. I find the cause, fix it, show you the proof and write down what changed.</p>
     </div>
   </div>
@@ -293,16 +295,17 @@ ${footer(2)}`;
 }
 
 function notFound() {
-  return `${head({ title: `Page not found, ${site.name}`, description: site.description, path: "404.html", depth: 0 })}
+  const base = new URL(site.url).pathname;
+  return `${head({ title: `Page not found, ${site.name}`, description: site.description, path: "404.html", depth: 0, base })}
 <body>
-${header(0)}
+${header(0, "", base)}
 <main id="main"><section class="hero"><div class="wrap" style="display:block">
   <div class="status-line"><span class="dot" style="background:var(--revoke)"></span>REVOKE &middot; 404</div>
   <h1>This page doesn't exist.</h1>
   <p class="lede">The address may be old. Everything current is on the home page.</p>
   <a class="btn btn-primary" href="${site.url}">Go to the home page</a>
 </div></section></main>
-${footer(0)}`;
+${footer(0, base)}`;
 }
 
 // ---------- Write ----------

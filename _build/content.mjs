@@ -15,7 +15,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/muhammad-akash-waris-cyber",
     tryhackme: "https://tryhackme.com/p/XORgeist",
     email: "akashwaris.cybersec@gmail.com",
-    vulnfox: "https://vulnfox.com",
+    vulnfox: "https://vulnfox.com/",
   },
 };
 
@@ -31,7 +31,7 @@ export const services = [
   {
     title: "Linux server hardening",
     body: "Ubuntu and Debian VPS setup and lockdown: SSH, UFW, Fail2Ban, users and permissions, exposed ports. You get a before and after Nmap scan and written notes.",
-    tags: ["Ubuntu", "SSH", "UFW", "Fail2Ban", "Nmap"],
+    tags: ["Ubuntu", "Debian", "SSH", "UFW", "Fail2Ban"],
   },
   {
     title: "Nginx, SSL and web security headers",
@@ -49,14 +49,14 @@ export const services = [
     tags: ["pfSense", "OPNsense", "MikroTik", "Zeek", "ELK"],
   },
   {
-    title: "Security reviews for small teams",
-    body: "A read only review of a server, domain or app before launch: TLS, DNS and email authentication, headers, secrets and obvious exposures, ranked by what to fix first.",
-    tags: ["SPF", "DKIM", "DMARC", "OWASP", "Reports"],
+    title: "Docker and Cloudflare",
+    body: "Safer container setups with no stray exposed ports or secrets in images, and origins hidden behind Cloudflare so attackers can't go around it.",
+    tags: ["Docker", "Compose", "Cloudflare", "Origin protection"],
   },
   {
-    title: "Malware and phishing triage",
-    body: "Suspicious files and emails checked with static analysis, hash reputation and header forensics, with a plain verdict and the evidence behind it.",
-    tags: ["PE analysis", "YARA", "VirusTotal", "EML", "MITRE ATT&CK"],
+    title: "Security health check",
+    body: "A read only check of a server or domain: open ports, SSH and firewall settings, TLS, DNS and email authentication, and headers. You get a short report ranked by what to fix first.",
+    tags: ["Nmap", "SPF", "DKIM", "DMARC", "Report"],
   },
 ];
 
@@ -153,6 +153,7 @@ export const projects = [
     tested: "Built against sample files of each type, including spoofed extensions, packed binaries and signed vendor executables, to check that the fixed score and the agents agree.",
     limits: [
       "The sandbox is simulated from imports. It does not run the sample.",
+      "ThreatLens is now in private preview at VulnFox, so the hosted version is not public yet.",
       "Upload size is capped at 10 MB for the demo build.",
     ],
     ask: ["Why the fixed score is binding and the AI is not.", "How the false positive guards on hashes and PDF internals work."],

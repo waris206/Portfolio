@@ -1,7 +1,7 @@
 // Small, dependency-free enhancements. The site works without this file.
 (function () {
   var root = document.documentElement;
-  root.classList.add("js");
+  root.classList.add("js", "ready");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Theme

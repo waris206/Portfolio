@@ -1,5 +1,4 @@
 /* Akash Waris, portfolio. Hand-written CSS, no framework. */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
   --bg: #0a0d11;
@@ -68,10 +67,10 @@ a:hover { text-decoration-color: var(--accent); }
   background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line);
 }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 600 16px var(--display); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; font: 600 16px var(--display); text-decoration: none; }
 .brand .mark { width: 26px; height: 26px; }
 .nav { display: flex; gap: 22px; margin-left: auto; }
-.nav a { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+.nav a { white-space: nowrap; color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
 .top-actions { display: flex; gap: 8px; align-items: center; }
 .icon-btn {
@@ -84,7 +83,7 @@ a:hover { text-decoration-color: var(--accent); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px;
-  font: 600 15px var(--body); text-decoration: none; border: 1px solid var(--line-2); color: var(--text);
+  font: 600 15px var(--body); text-decoration: none; border: 1px solid var(--line-2); color: var(--text); white-space: nowrap;
   background: transparent; cursor: pointer; transition: border-color .15s, background .15s;
 }
 .btn:hover { border-color: var(--text); }
@@ -163,7 +162,7 @@ section { padding: 76px 0; }
 }
 .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; }
-.card .kind { font: 500 12px var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+.card .kind { padding-right: 36px; font: 500 12px var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
 .card h3 { font-size: 25px; margin: 10px 0 8px; }
 .card.feature h3 { font-size: 32px; }
 .card p { color: var(--muted); margin: 0 0 18px; }
@@ -195,7 +194,7 @@ section { padding: 76px 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .plain-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .plain-list li { padding: 13px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-.plain-list li span:last-child { color: var(--faint); font: 13px var(--mono); white-space: nowrap; }
+.plain-list li > span:last-child { color: var(--faint); font: 13px var(--mono); white-space: nowrap; }
 .plain-list a { text-decoration: none; }
 .plain-list a:hover { color: var(--accent); }
 
@@ -284,6 +283,8 @@ body.deck-open .deck { display: grid; position: fixed; inset: 0; z-index: 200; b
 /* Reveal: content is visible by default; only enhanced when JS runs and motion is allowed */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js:not(.ready) .reveal { animation: failsafe 0s 3s forwards; }
+  @keyframes failsafe { to { opacity: 1; transform: none; } }
   .js .reveal.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -300,6 +301,9 @@ body.deck-open .deck { display: grid; position: fixed; inset: 0; z-index: 200; b
   .meta div:nth-child(3) { padding-left: 0; border-left: 0; }
   .meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .toollist li { grid-template-columns: 1fr; gap: 6px; }
+  .pipeline { flex-direction: column; }
+  .stage { margin: 0 0 26px; flex: none; }
+  .stage:not(:last-child)::after { content: "\2193"; right: auto; left: 18px; top: auto; bottom: -24px; transform: none; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (max-width: 760px) {
@@ -333,3 +337,5 @@ body.deck-open .deck { display: grid; position: fixed; inset: 0; z-index: 200; b
   .article { grid-template-columns: 1fr; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
