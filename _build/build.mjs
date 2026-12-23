@@ -387,8 +387,12 @@ out(
 );
 // Old address: waris206.github.io/Portfolio/... forwards to the same page at the root.
 const redirect = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to ${esc(to)}</title><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><meta name="robots" content="noindex"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head><body><p>This page moved to <a href="${esc(to)}">${esc(to)}</a>.</p></body></html>\n`;
-out("Portfolio/index.html", redirect(site.url));
-projects.forEach((p) => out(`Portfolio/projects/${p.slug}/index.html`, redirect(`${site.url}projects/${p.slug}/`)));
+if (new URL(site.url).pathname === "/") {
+  out("Portfolio/index.html", redirect(site.url));
+  projects.forEach((p) => out(`Portfolio/projects/${p.slug}/index.html`, redirect(`${site.url}projects/${p.slug}/`)));
+} else {
+  rmSync(join(ROOT, "Portfolio"), { recursive: true, force: true });
+}
 out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 out(".nojekyll", "");
 console.log(`Built home, 404 and ${projects.length} project pages.`);
