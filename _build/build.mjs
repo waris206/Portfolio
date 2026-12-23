@@ -198,7 +198,7 @@ ${header(0)}
     <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
     <div class="prose">
       <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
-      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security startup, with two partners, and I lead the Binary Beasts CTF team.</p>
+      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security startup, with two partners. Its first product is ThreatLens, which I built. I also lead the Binary Beasts CTF team.</p>
       <p>For clients I keep it practical. I find the cause, fix it, show you the proof and write down what changed.</p>
     </div>
   </div>

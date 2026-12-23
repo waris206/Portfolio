@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThreatLens, Akash Waris</title>
-<meta name="description" content="Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.">
+<meta name="description" content="VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.">
 <link rel="canonical" href="https://waris206.github.io/Portfolio/projects/threatlens/">
 <meta name="theme-color" content="#0a0d11">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ThreatLens, Akash Waris">
-<meta property="og:description" content="Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.">
+<meta property="og:description" content="VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.">
 <meta property="og:url" content="https://waris206.github.io/Portfolio/projects/threatlens/">
 <meta property="og:image" content="https://waris206.github.io/Portfolio/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,9 +38,9 @@
 <div class="wrap">
   <div class="crumbs"><a href="../../">Home</a> / <a href="../../#work">Work</a> / ThreatLens</div>
   <div class="p-hero">
-    <span class="mono muted">Lab build</span>
+    <span class="mono muted">VulnFox product, private preview</span>
     <h1 style="margin-top:10px">ThreatLens</h1>
-    <p class="lede">Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.</p>
+    <p class="lede">VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.</p>
     <div class="cta-row">
       <button class="btn btn-primary" type="button" data-open-deck>View the 5 slide brief</button>
       <a class="btn" href="brief.pdf" download>Download brief (PDF)</a>
@@ -48,7 +48,7 @@
     </div>
   </div>
   <dl class="meta">
-    <div><dt>Status</dt><dd>v3.0, Oct 2026</dd></div>
+    <div><dt>Status</dt><dd>In private preview at VulnFox; v3.0 source is public</dd></div>
     <div><dt>Role</dt><dd>Sole developer</dd></div>
     <div><dt>Stack</dt><dd>Node.js, Express, JavaScript, SSE, VirusTotal v3</dd></div>
     <div><dt>Headline</dt><dd><span class="mono" style="color:var(--accent)">0 to 100</span> deterministic risk score the AI cannot override</dd></div>
@@ -69,7 +69,7 @@
       <h2 id="tested">How I tested it</h2>
       <p>Built against sample files of each type, including spoofed extensions, packed binaries and signed vendor executables, to check that the fixed score and the agents agree.</p>
       <h2 id="limits">What it doesn't cover</h2>
-      <ul class="limits"><li>The sandbox is simulated from imports. It does not run the sample.</li><li>ThreatLens is now in private preview at VulnFox, so the hosted version is not public yet.</li><li>Upload size is capped at 10 MB for the demo build.</li></ul>
+      <ul class="limits"><li>The sandbox is simulated from imports. It does not run the sample.</li><li>ThreatLens is now in private preview at VulnFox, so the hosted version is not public yet.</li><li>The hosted version is in private preview, so it is not open to the public yet. The public repository holds v3.0.</li></ul>
       <h2>Worth asking me about</h2><ol><li>Why the fixed score is binding and the AI is not.</li><li>How the false positive guards on hashes and PDF internals work.</li></ol>
       <h2>Stack</h2>
       <ul class="tags"><li>Node.js</li><li>Express</li><li>JavaScript</li><li>SSE</li><li>VirusTotal v3</li><li>YARAify</li><li>MalwareBazaar</li></ul>
@@ -96,7 +96,7 @@
 <div class="deck" role="dialog" aria-modal="true" aria-label="ThreatLens, five slide brief">
   <div class="deck-bar"><span>ThreatLens &middot; brief</span><span data-count>1 / 5</span><span style="display:flex;gap:8px"><button class="btn btn-sm" type="button" data-print-deck>Save as PDF</button><button class="btn btn-sm" type="button" data-close>Close</button></span></div>
   <div class="deck-stage">
-<div class="slide cover"><span class="s-k">Lab build</span><h2>ThreatLens</h2><p style="max-width:70%">Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.</p><div class="s-foot">Muhammad Akash Waris &middot; v3.0, Oct 2026</div><span class="s-n">1 / 5</span></div>
+<div class="slide cover"><span class="s-k">VulnFox product, private preview</span><h2>ThreatLens</h2><p style="max-width:70%">VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.</p><div class="s-foot">Muhammad Akash Waris &middot; In private preview at VulnFox; v3.0 source is public</div><span class="s-n">1 / 5</span></div>
 <div class="slide"><span class="s-k">The problem</span><h2>Analysts lose time on the first look at a suspicious file: what is it really, is it known, what does it import, and is it worth escalating.</h2><p style="max-width:80%">AI summaries help, but they can talk a harmless file into a threat or the reverse.</p><span class="s-n">2 / 5</span></div>
 <div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow"><div><b>Upload or .eml</b>file, or email with attachments</div><div><b>Static checks</b>magic bytes, entropy, strings, EXIF</div><div><b>PE and signature</b>import table, Authenticode</div><div><b>Hard Risk Score</b>fixed rules, 0 to 100</div><div><b>Agent swarm</b>explains the score, cannot change it</div></div><span class="s-n">3 / 5</span></div>
 <div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul><li>A pure JavaScript PE parser that reads architecture, sections, entry point and the full import table, with no native dependencies.</li><li>A YARA-Lite engine with five rule families (crypto wallets, ransomware, C2, suspicious imports, obfuscation) and validation callbacks to cut false positives.</li><li>Authenticode verification by walking the PKCS#7 structure, so a trusted vendor signature lowers risk.</li><li>Hash reputation from VirusTotal (70+ engines), YARAify and MalwareBazaar, each optional and failing safely.</li></ul><span class="s-n">4 / 5</span></div>

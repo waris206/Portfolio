@@ -121,9 +121,9 @@ export const projects = [
   {
     slug: "threatlens",
     name: "ThreatLens",
-    kind: "Lab build",
-    pitch: "Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.",
-    status: "v3.0, Oct 2026",
+    kind: "VulnFox product, private preview",
+    pitch: "VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it.",
+    status: "In private preview at VulnFox; v3.0 source is public",
     role: "Sole developer",
     stack: ["Node.js", "Express", "JavaScript", "SSE", "VirusTotal v3", "YARAify", "MalwareBazaar"],
     repo: "https://github.com/waris206/ThreatLens",
@@ -154,7 +154,7 @@ export const projects = [
     limits: [
       "The sandbox is simulated from imports. It does not run the sample.",
       "ThreatLens is now in private preview at VulnFox, so the hosted version is not public yet.",
-      "Upload size is capped at 10 MB for the demo build.",
+      "The hosted version is in private preview, so it is not open to the public yet. The public repository holds v3.0.",
     ],
     ask: ["Why the fixed score is binding and the AI is not.", "How the false positive guards on hashes and PDF internals work."],
   },
