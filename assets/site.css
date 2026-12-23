@@ -462,3 +462,32 @@ kbd { font: 500 11px var(--mono); color: var(--faint); border: 1px solid var(--l
 .status-line .dot { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--allow) 6%, transparent); } }
 @media (max-width: 760px) { .mesh { opacity: .35; } .avatar { width: 92px; height: 92px; } }
+
+/* Project simulations */
+.sim { border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); padding: 18px 18px 16px; margin: 8px 0 6px; }
+.sim-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; font-size: 15px; }
+.sim-head em { font: normal 500 12px var(--mono); color: var(--faint); margin-left: 6px; }
+.sim-ctl { display: none; gap: 8px; align-items: center; }
+.sim .pipeline { position: relative; margin: 0; }
+.sim .stage { background: var(--bg); transition: border-color .3s, box-shadow .3s, opacity .3s; }
+.sim-dot { display: none; }
+.sim-run { display: none; }
+.sim-list { margin: 12px 0 0; padding-left: 20px; }
+.sim-list li { font-size: 15px; margin: 8px 0; }
+.t-allow { color: var(--allow); } .t-step { color: var(--step); } .t-revoke { color: var(--revoke); }
+.sim.live .sim-list { display: none; }
+.sim.live .sim-ctl { display: flex; }
+.sim.live .sim-run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); min-height: 64px; }
+.sim.live .stage { opacity: .55; }
+.sim.live .stage.on { opacity: 1; border-color: var(--accent); }
+.sim.live .stage.stop.allow { border-color: var(--allow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--allow) 18%, transparent); }
+.sim.live .stage.stop.step { border-color: var(--step); box-shadow: 0 0 0 3px color-mix(in srgb, var(--step) 18%, transparent); }
+.sim.live .stage.stop.revoke { border-color: var(--revoke); box-shadow: 0 0 0 3px color-mix(in srgb, var(--revoke) 18%, transparent); }
+.sim.live .sim-dot { display: block; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); transform: translate(-50%, -50%); transition: left .55s cubic-bezier(.4,0,.2,1), top .55s cubic-bezier(.4,0,.2,1), background .2s; pointer-events: none; z-index: 2; }
+.sim-in { color: var(--muted); font-size: 13.5px; }
+.sim-in::before { content: "\2192  "; color: var(--faint); }
+.sim-out { display: flex; flex-direction: column; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.sim-out.show { opacity: 1; transform: none; }
+.sim-verdict { font: 700 22px var(--display); letter-spacing: -.01em; }
+.sim-out span { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 760px) { .sim.live .sim-run { grid-template-columns: minmax(0, 1fr); gap: 8px; } }

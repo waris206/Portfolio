@@ -85,6 +85,15 @@ export const projects = [
       "Smart homes usually decide access once, at login. After that, a stolen phone or a compromised camera looks the same as the owner. Nothing checks whether the request makes sense for what is physically happening in the home.",
       "TwinGuard asks a different question on every request: given who is asking, from which device, and what the home's sensors say right now, should this go through?",
     ],
+    sim: {
+      title: "Example decisions",
+      items: [
+        { input: "owner.phone \u2192 unlock front-door", path: 4, verdict: "ALLOW", tone: "allow", why: "Enrolled phone, someone home, sensor readings fresh" },
+        { input: "owner.phone \u2192 open garage", path: 4, verdict: "STEP-UP", tone: "step", why: "Sensor feed stale, so a second factor is asked for" },
+        { input: "unknown.laptop \u2192 unlock front-door", path: 4, verdict: "REVOKE", tone: "revoke", why: "Home empty and alarm armed; the lock never moves" },
+        { input: "script \u2192 replayed frame", path: 2, verdict: "DROPPED", tone: "revoke", why: "Duplicate nonce caught by the connector's replay window" },
+      ],
+    },
     flow: [
       ["Client Agent", "signed handshake, TUN interface"],
       ["Relay", "payload blind QUIC, never decrypts"],
@@ -133,6 +142,15 @@ export const projects = [
     problem: [
       "Analysts lose time on the first look at a suspicious file: what is it really, is it known, what does it import, and is it worth escalating. AI summaries help, but they can talk a harmless file into a threat or the reverse.",
     ],
+    sim: {
+      title: "Example triage runs",
+      items: [
+        { input: "invoice.pdf", path: 3, verdict: "HIGH", tone: "revoke", why: "Magic bytes say Windows executable, not PDF; injection imports found" },
+        { input: "vendor-setup.exe", path: 4, verdict: "LOW", tone: "allow", why: "Valid vendor signature and no antivirus detections" },
+        { input: "packed-tool.exe", path: 4, verdict: "SUSPICIOUS", tone: "step", why: "High entropy and anti-analysis imports, unknown hash" },
+        { input: "payroll-update.eml", path: 4, verdict: "HIGH", tone: "revoke", why: "Sender domain fails SPF and the attachment scores high" },
+      ],
+    },
     flow: [
       ["Upload or .eml", "file, or email with attachments"],
       ["Static checks", "magic bytes, entropy, strings, EXIF"],
@@ -174,6 +192,14 @@ export const projects = [
     problem: [
       "Smart home owners get separate alerts: a wrong door code, a camera offline, a back door opened. Each is easy to ignore. Together they may be a break in, or the dog walker running late.",
     ],
+    sim: {
+      title: "Example investigations",
+      items: [
+        { input: "3 wrong door codes while nobody is home", path: 3, verdict: "CONCERN", tone: "revoke", why: "Rule fired on repeated failures in an empty home; response proposed, waiting for you" },
+        { input: "back door opened at 4 PM", path: 2, verdict: "EXPECTED", tone: "allow", why: "Matches the dog walker's access code and schedule" },
+        { input: "camera offline, then motion at the gate", path: 3, verdict: "REVIEW", tone: "step", why: "A similar pattern was seen in another home; check the camera" },
+      ],
+    },
     flow: [
       ["get_home_context", "devices, members, schedules"],
       ["investigate_events", "timeline and rules HG-R1 to R6", true],
@@ -209,6 +235,15 @@ export const projects = [
     problem: [
       "Small teams often run WireGuard by copying keys and editing config files by hand. Nobody knows who has access, old peers are never removed, and one leaked laptop key opens the network.",
     ],
+    sim: {
+      title: "Example access requests",
+      items: [
+        { input: "admin login + TOTP code", path: 4, verdict: "PEER ADDED", tone: "allow", why: "MFA passed, role allows it, next free address assigned" },
+        { input: "viewer tries to add a peer", path: 1, verdict: "DENIED", tone: "revoke", why: "Role check fails before anything reaches WireGuard" },
+        { input: "6th wrong password", path: 1, verdict: "LOCKED", tone: "step", why: "Account locked for 30 minutes and the attempt logged" },
+        { input: "employee offboarded", path: 4, verdict: "PEER REMOVED", tone: "allow", why: "Sync agent removes the key from the live tunnel" },
+      ],
+    },
     flow: [
       ["Admin dashboard", "JWT bearer token"],
       ["FastAPI + RBAC", "super_admin, admin, viewer", true],
@@ -245,6 +280,15 @@ export const projects = [
     problem: [
       "A flat network lets one compromised machine reach everything. The goal was to show, layer by layer, how open source tools can stop and see an attack at each step.",
     ],
+    sim: {
+      title: "Example attacks",
+      items: [
+        { input: "port scan from the internet", path: 0, verdict: "BLOCKED", tone: "revoke", why: "Default deny on the WAN at pfSense" },
+        { input: "SQL injection on the web form", path: 2, verdict: "BLOCKED", tone: "revoke", why: "Nginx WAF rule stops it before the DMZ server" },
+        { input: "malware uploaded as a document", path: 3, verdict: "QUARANTINED", tone: "step", why: "ClamAV gateway catches it on upload" },
+        { input: "remote staff via VPN", path: 4, verdict: "ALLOWED", tone: "allow", why: "VPN zone rules allow only what staff need, and Zeek logs it" },
+      ],
+    },
     flow: [
       ["pfSense", "perimeter, NAT, default block on WAN", true],
       ["OVS VLANs", "LAN, Admin, DMZ, VPN"],
@@ -278,6 +322,14 @@ export const projects = [
     repo: "https://github.com/Abdullah-Noman56/mini-tor-network",
     metric: ["3 hops", "guard, middle and exit relays"],
     problem: ["Learning how Tor protects a sender is easier when every layer can be watched, attacked and torn down."],
+    sim: {
+      title: "Example messages",
+      items: [
+        { input: "hello, sent through the circuit", path: 4, verdict: "DELIVERED", tone: "allow", why: "Each relay peels one AES layer; only the exit sees the sealed payload" },
+        { input: "cell tampered at the middle relay", path: 3, verdict: "TORN DOWN", tone: "revoke", why: "HMAC check fails, so the circuit is closed and you are alerted" },
+        { input: "two relays on one subnet", path: 1, verdict: "REJECTED", tone: "step", why: "Directory authority refuses circuits without subnet diversity" },
+      ],
+    },
     flow: [
       ["Onion proxy", "builds the circuit"],
       ["Directory authority", "enforces IP and subnet diversity"],

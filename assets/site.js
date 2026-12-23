@@ -226,6 +226,59 @@
     render();
   }
 
+
+  // ---- Project simulations: a request walks the architecture and gets a verdict ----
+  document.querySelectorAll("[data-sim]").forEach(function (box) {
+    var items; try { items = JSON.parse(box.getAttribute("data-sim")); } catch (e) { return; }
+    if (!items || !items.length) return;
+    var stages = box.querySelectorAll(".stage"), dot = box.querySelector(".sim-dot"), pipe = box.querySelector(".pipeline");
+    var inEl = box.querySelector("[data-sim-in]"), out = box.querySelector(".sim-out"), vEl = box.querySelector("[data-sim-verdict]"), wEl = box.querySelector("[data-sim-why]");
+    var pauseBtn = box.querySelector("[data-sim-pause]"), nextBtn = box.querySelector("[data-sim-next]");
+    var idx = -1, timers = [], paused = reduce, visible = true;
+    box.classList.add("live");
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function place(i) {
+      var st = stages[i]; if (!st || !dot) return;
+      dot.style.left = (st.offsetLeft + st.offsetWidth / 2) + "px";
+      dot.style.top = (st.offsetTop + st.offsetHeight / 2) + "px";
+    }
+    function show(n, instant) {
+      clear();
+      idx = (n + items.length) % items.length;
+      var it = items[idx], stop = Math.min(it.path, stages.length - 1), step = instant ? 0 : 600;
+      stages.forEach(function (s) { s.classList.remove("on", "stop", "allow", "step", "revoke"); });
+      out.classList.remove("show");
+      inEl.textContent = it.input;
+      vEl.textContent = it.verdict; vEl.className = "sim-verdict t-" + it.tone; wEl.textContent = it.why;
+      if (dot) { dot.style.background = "var(--accent)"; dot.style.transition = "none"; place(0); void dot.offsetWidth; dot.style.transition = ""; }
+      for (var i = 0; i <= stop; i++) (function (i) {
+        timers.push(setTimeout(function () {
+          stages[i].classList.add("on"); place(i);
+          if (i === stop) {
+            stages[i].classList.add("stop", it.tone);
+            if (dot) dot.style.background = "var(--" + (it.tone === "step" ? "step" : it.tone) + ")";
+            timers.push(setTimeout(function () { out.classList.add("show"); }, instant ? 0 : 250));
+            if (!paused) timers.push(setTimeout(function () { if (!paused && visible) show(idx + 1); }, instant ? 0 : 3600));
+          }
+        }, i * step + (instant ? 0 : 200)));
+      })(i);
+    }
+    if (pauseBtn) {
+      var setP = function (v) { paused = v; pauseBtn.setAttribute("aria-pressed", v ? "true" : "false"); pauseBtn.setAttribute("aria-label", v ? "Play the simulation" : "Pause the simulation"); };
+      setP(paused);
+      pauseBtn.addEventListener("click", function () { setP(!paused); if (!paused) show(idx + 1); });
+    }
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(idx + 1, reduce); });
+    window.addEventListener("resize", function () { var on = box.querySelectorAll(".stage.on"); if (on.length) place(on.length - 1); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) {
+        var was = visible; visible = e[0].isIntersecting;
+        if (visible && !was && !paused) show(idx + 1);
+      }, { threshold: .3 }).observe(box);
+    }
+    show(0, reduce);
+  });
+
   // ---- Project filters ----
   var filters = document.querySelector("[data-filters]");
   if (filters) {

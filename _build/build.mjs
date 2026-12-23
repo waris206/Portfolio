@@ -327,7 +327,12 @@ ${header(2, "Work")}
       <h2 id="results">Results</h2>
       <table class="results"><tbody>${p.results.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
       <h2 id="how">Architecture</h2>
-      <div class="pipeline">${p.flow.map(([a, b, key]) => `<div class="stage${key ? " key" : ""}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
+      <div class="sim" data-sim="${esc(JSON.stringify(p.sim.items))}">
+        <div class="sim-head"><span>${esc(p.sim.title)} <em>simulation</em></span><span class="sim-ctl"><button class="icon-btn sm" type="button" data-sim-pause aria-pressed="false" aria-label="Pause the simulation">${icons.pause}</button><button class="btn btn-sm" type="button" data-sim-next>Next example</button></span></div>
+        <div class="pipeline">${p.flow.map(([a, b, key]) => `<div class="stage${key ? " key" : ""}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}<i class="sim-dot" aria-hidden="true"></i></div>
+        <div class="sim-run" aria-live="polite"><div class="sim-in mono" data-sim-in></div><div class="sim-out"><b class="sim-verdict" data-sim-verdict></b><span data-sim-why></span></div></div>
+        <ol class="sim-list">${p.sim.items.map((it) => `<li><span class="mono">${esc(it.input)}</span> <b class="t-${it.tone}">${esc(it.verdict)}</b> <span class="muted">${esc(it.why)}</span></li>`).join("")}</ol>
+      </div>
       <h2 id="problem">The problem</h2>
       ${p.problem.map((t) => `<p>${esc(t)}</p>`).join("")}
       <h2 id="built">What I built</h2>
