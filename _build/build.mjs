@@ -385,6 +385,10 @@ out(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${site.url}</loc></url>\n${projects.map((p) => `<url><loc>${site.url}projects/${p.slug}/</loc></url>`).join("\n")}\n</urlset>\n`
 );
+// Old address: waris206.github.io/Portfolio/... forwards to the same page at the root.
+const redirect = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to ${esc(to)}</title><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><meta name="robots" content="noindex"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head><body><p>This page moved to <a href="${esc(to)}">${esc(to)}</a>.</p></body></html>\n`;
+out("Portfolio/index.html", redirect(site.url));
+projects.forEach((p) => out(`Portfolio/projects/${p.slug}/index.html`, redirect(`${site.url}projects/${p.slug}/`)));
 out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 out(".nojekyll", "");
 console.log(`Built home, 404 and ${projects.length} project pages.`);

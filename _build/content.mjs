@@ -5,7 +5,7 @@ export const site = {
   name: "Akash Waris",
   fullName: "Muhammad Akash Waris",
   role: "Network and Zero Trust security engineer",
-  url: "https://waris206.github.io/Portfolio/",
+  url: "https://waris206.github.io/",
   description:
     "Akash Waris secures Linux servers, VPNs and networks, and builds Zero Trust systems. Final year BS Cyber Security, FAST NUCES Islamabad.",
   location: "Islamabad, Pakistan (UTC+5)",
