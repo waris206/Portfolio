@@ -82,7 +82,7 @@ function header(depth, current, base) {
 function palette(up) {
   const home = up || "./";
   const cmds = [
-    ...[["Selected work", "work"], ["Try the trust engine", "playground"], ["Measured results", "proof"], ["What I take on", "services"], ["Tools and labs", "tools"], ["Experience", "experience"], ["About and certifications", "about"], ["Contact", "contact"]].map(([t, id]) => ({ t, k: "Section", h: `${home}#${id}` })),
+    ...[["Selected work", "work"], ["Try the trust engine", "playground"], ["Measured results", "proof"], ["Services", "services"], ["Tools and labs", "tools"], ["Experience", "experience"], ["About and certifications", "about"], ["Contact", "contact"]].map(([t, id]) => ({ t, k: "Section", h: `${home}#${id}` })),
     ...projects.map((p) => ({ t: p.name, k: "Case study", h: `${up}projects/${p.slug}/`, d: p.pitch })),
     ...tools.map((x) => ({ t: x.name, k: "Source", h: x.repo, x: 1 })),
     { t: "Hire me on Upwork", k: "Link", h: site.links.upwork, x: 1 },
@@ -122,7 +122,7 @@ function contactBlock() {
   return `<section id="contact"><div class="wrap">
   <div class="contact reveal">
     <div>
-      <h2>Send me what's broken.</h2>
+      <h2>Have a server or network problem?</h2>
       <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
       <div class="cta-row"><a class="btn btn-primary" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a><a class="btn" href="${site.links.linkedin}" rel="noopener">Message me on LinkedIn</a></div>
     </div>
@@ -144,10 +144,10 @@ function home() {
 <body>
 ${header(0)}
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas class="mesh" data-mesh aria-hidden="true"></canvas><div class="wrap">
   <div>
     <div class="status-line"><span class="dot" aria-hidden="true"></span>Taking new work, ${esc(site.location)}</div>
-    <h1>I secure the servers, VPNs and networks <span class="accent">small teams depend on.</span></h1>
+    <h1><span class="ln">I secure the servers,</span> <span class="ln">VPNs and networks</span> <span class="ln accent">small teams depend on.</span></h1>
     <p class="lede">I harden <strong>Linux servers</strong>, fix <strong>Nginx and SSL</strong>, set up <strong>WireGuard and IPsec</strong> and design <strong>Zero Trust</strong> access. Every change is explained, tested and handed over with notes.</p>
     <div class="cta-row"><a class="btn btn-primary" href="#work">See the work</a><a class="btn" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a></div>
     <dl class="facts">
@@ -168,7 +168,7 @@ ${header(0)}
 <section id="proof" style="padding-top:24px"><div class="wrap">
   <div class="sec-head"><div><h2>Measured results</h2><p>Each number comes from a test run or a published result in the project's own repository.</p></div></div>
   <table class="proof reveal"><tbody>
-  ${proof.map((r) => `<tr><td class="fig">${esc(r.fig)}</td><td>${esc(r.what)}</td><td class="src"><a href="${r.href}">${esc(r.src)}</a></td></tr>`).join("\n  ")}
+  ${proof.map((r) => `<tr><td class="fig" data-countup="${esc(r.fig)}">${esc(r.fig)}</td><td>${esc(r.what)}</td><td class="src"><a href="${r.href}">${esc(r.src)}</a></td></tr>`).join("\n  ")}
   </tbody></table>
 </div></section>
 
@@ -241,7 +241,7 @@ ${header(0)}
 </div></section>
 
 <section id="services"><div class="wrap">
-  <div class="sec-head"><div><h2>What I take on</h2><p>Scoped, fixed price or hourly. We agree on scope first, and you get notes on every change.</p></div></div>
+  <div class="sec-head"><div><h2>Services</h2><p>Scoped, fixed price or hourly. We agree on scope first, and you get notes on every change.</p></div></div>
   <div class="services">
   ${services.map((s) => `<div class="svc reveal"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>${tags(s.tags)}</div>`).join("\n  ")}
   </div>
@@ -256,7 +256,7 @@ ${header(0)}
 
 <section id="about"><div class="wrap two-col">
   <div class="reveal">
-    <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
+    <div class="about-head"><img class="avatar" src="assets/akash.jpg" width="120" height="120" alt="Akash Waris" loading="lazy"><div><h2>About</h2><p class="muted">Islamabad, Pakistan</p></div></div>
     <div class="prose">
       <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
       <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes. Our paper on it is submitted to the journal Computer Networks, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a>, a network security startup, with two partners. Its first product is ThreatLens, which I built. I also lead the Binary Beasts CTF team.</p>
@@ -290,7 +290,7 @@ function slides(p) {
     })(),
     `<div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow">${p.flow.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join("")}</div>${n(3)}</div>`,
     `<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul>${p.built.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${n(4)}</div>`,
-    `<div class="slide"><span class="s-k">Results</span><h2>What the tests showed</h2><div class="s-grid">${r3.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><div class="s-foot" style="margin-top:2.4cqi">Source and data: ${esc(p.repo.replace("https://", ""))}</div>${n(5)}</div>`,
+    `<div class="slide"><span class="s-k">Results</span><h2>Measured outcomes</h2><div class="s-grid">${r3.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><div class="s-foot" style="margin-top:2.4cqi">Source and data: ${esc(p.repo.replace("https://", ""))}</div>${n(5)}</div>`,
   ].join("\n");
 }
 
@@ -321,22 +321,22 @@ ${header(2, "Work")}
   </dl>
   <div class="article">
     <nav class="toc" aria-label="On this page">
-      <a href="#results">What the tests showed</a><a href="#how">How it fits together</a><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#tested">How I tested it</a><a href="#limits">What it doesn't cover</a>
+      <a href="#results">Results</a><a href="#how">Architecture</a><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#tested">Testing</a><a href="#limits">Limits</a>
     </nav>
     <div class="prose">
-      <h2 id="results">What the tests showed</h2>
+      <h2 id="results">Results</h2>
       <table class="results"><tbody>${p.results.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
-      <h2 id="how">How it fits together</h2>
+      <h2 id="how">Architecture</h2>
       <div class="pipeline">${p.flow.map(([a, b, key]) => `<div class="stage${key ? " key" : ""}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
       <h2 id="problem">The problem</h2>
       ${p.problem.map((t) => `<p>${esc(t)}</p>`).join("")}
       <h2 id="built">What I built</h2>
       <ul>${p.built.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      <h2 id="tested">How I tested it</h2>
+      <h2 id="tested">Testing</h2>
       <p>${esc(p.tested)}</p>
-      <h2 id="limits">What it doesn't cover</h2>
+      <h2 id="limits">Limits</h2>
       <ul class="limits">${p.limits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      ${p.ask ? `<h2>Worth asking me about</h2><ol>${p.ask.map((b) => `<li>${esc(b)}</li>`).join("")}</ol>` : ""}
+      ${p.ask ? `<h2>Good questions to ask me</h2><ol>${p.ask.map((b) => `<li>${esc(b)}</li>`).join("")}</ol>` : ""}
       <h2>Stack</h2>
       ${tags(p.stack)}
     </div>

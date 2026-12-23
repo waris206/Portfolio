@@ -36,10 +36,10 @@
   </div>
 </header>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas class="mesh" data-mesh aria-hidden="true"></canvas><div class="wrap">
   <div>
     <div class="status-line"><span class="dot" aria-hidden="true"></span>Taking new work, Islamabad, Pakistan (UTC+5)</div>
-    <h1>I secure the servers, VPNs and networks <span class="accent">small teams depend on.</span></h1>
+    <h1><span class="ln">I secure the servers,</span> <span class="ln">VPNs and networks</span> <span class="ln accent">small teams depend on.</span></h1>
     <p class="lede">I harden <strong>Linux servers</strong>, fix <strong>Nginx and SSL</strong>, set up <strong>WireGuard and IPsec</strong> and design <strong>Zero Trust</strong> access. Every change is explained, tested and handed over with notes.</p>
     <div class="cta-row"><a class="btn btn-primary" href="#work">See the work</a><a class="btn" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a></div>
     <dl class="facts">
@@ -60,11 +60,11 @@
 <section id="proof" style="padding-top:24px"><div class="wrap">
   <div class="sec-head"><div><h2>Measured results</h2><p>Each number comes from a test run or a published result in the project's own repository.</p></div></div>
   <table class="proof reveal"><tbody>
-  <tr><td class="fig">0 / 65</td><td>attack unlocks executed when the smart lock waited for the trust engine's decision</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
-  <tr><td class="fig">16 / 16</td><td>ProVerif security queries proven true for the TwinGuard protocol model</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
-  <tr><td class="fig">42 / 51</td><td>attacks flagged on the public UNSW IoT attack traces (AUC 0.800)</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
-  <tr><td class="fig">221</td><td>automated tests across the TwinGuard engine, gateway, client, twin and 3D model</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
-  <tr><td class="fig">48</td><td>unit and integration tests in HearthGuard, including a live MCP client over HTTP</td><td class="src"><a href="projects/hearthguard/">HearthGuard</a></td></tr>
+  <tr><td class="fig" data-countup="0 / 65">0 / 65</td><td>attack unlocks executed when the smart lock waited for the trust engine's decision</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
+  <tr><td class="fig" data-countup="16 / 16">16 / 16</td><td>ProVerif security queries proven true for the TwinGuard protocol model</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
+  <tr><td class="fig" data-countup="42 / 51">42 / 51</td><td>attacks flagged on the public UNSW IoT attack traces (AUC 0.800)</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
+  <tr><td class="fig" data-countup="221">221</td><td>automated tests across the TwinGuard engine, gateway, client, twin and 3D model</td><td class="src"><a href="projects/twinguard/">TwinGuard</a></td></tr>
+  <tr><td class="fig" data-countup="48">48</td><td>unit and integration tests in HearthGuard, including a live MCP client over HTTP</td><td class="src"><a href="projects/hearthguard/">HearthGuard</a></td></tr>
   </tbody></table>
 </div></section>
 
@@ -167,7 +167,7 @@
 </div></section>
 
 <section id="services"><div class="wrap">
-  <div class="sec-head"><div><h2>What I take on</h2><p>Scoped, fixed price or hourly. We agree on scope first, and you get notes on every change.</p></div></div>
+  <div class="sec-head"><div><h2>Services</h2><p>Scoped, fixed price or hourly. We agree on scope first, and you get notes on every change.</p></div></div>
   <div class="services">
   <div class="svc reveal"><h3>Linux server hardening</h3><p>Ubuntu and Debian VPS setup and lockdown: SSH, UFW, Fail2Ban, users and permissions, exposed ports. You get a before and after Nmap scan and written notes.</p><ul class="tags"><li>Ubuntu</li><li>Debian</li><li>SSH</li><li>UFW</li><li>Fail2Ban</li></ul></div>
   <div class="svc reveal"><h3>Nginx, SSL and web security headers</h3><p>HTTPS errors, certificates, redirects and reverse proxies fixed and verified, with security headers set and checked from outside.</p><ul class="tags"><li>Nginx</li><li>Let's Encrypt</li><li>TLS</li><li>HSTS</li><li>CSP</li></ul></div>
@@ -190,7 +190,7 @@
 
 <section id="about"><div class="wrap two-col">
   <div class="reveal">
-    <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
+    <div class="about-head"><img class="avatar" src="assets/akash.jpg" width="120" height="120" alt="Akash Waris" loading="lazy"><div><h2>About</h2><p class="muted">Islamabad, Pakistan</p></div></div>
     <div class="prose">
       <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
       <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes. Our paper on it is submitted to the journal Computer Networks, and I'm doing the same work as an intern at Protect Lab. In March 2026 I co-founded <a href="https://vulnfox.com/" rel="noopener">VulnFox</a>, a network security startup, with two partners. Its first product is ThreatLens, which I built. I also lead the Binary Beasts CTF team.</p>
@@ -208,7 +208,7 @@
 <section id="contact"><div class="wrap">
   <div class="contact reveal">
     <div>
-      <h2>Send me what's broken.</h2>
+      <h2>Have a server or network problem?</h2>
       <p>Tell me your OS, what you are trying to do and the error you see. I'll reply with what I think is wrong and how I would fix it.</p>
       <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a><a class="btn" href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">Message me on LinkedIn</a></div>
     </div>
@@ -228,7 +228,7 @@
     <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>/</kbd> or <kbd>Ctrl K</kbd> anywhere</span></div>
   </div>
 </div>
-<script type="application/json" id="palette-data">[{"t":"Selected work","k":"Section","h":"./#work"},{"t":"Try the trust engine","k":"Section","h":"./#playground"},{"t":"Measured results","k":"Section","h":"./#proof"},{"t":"What I take on","k":"Section","h":"./#services"},{"t":"Tools and labs","k":"Section","h":"./#tools"},{"t":"Experience","k":"Section","h":"./#experience"},{"t":"About and certifications","k":"Section","h":"./#about"},{"t":"Contact","k":"Section","h":"./#contact"},{"t":"Certus TwinGuard","k":"Case study","h":"projects/twinguard/","d":"Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision."},{"t":"ThreatLens","k":"Case study","h":"projects/threatlens/","d":"VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it."},{"t":"HearthGuard","k":"Case study","h":"projects/hearthguard/","d":"An MCP server that investigates suspicious smart home activity like an analyst would, and proposes a response only after a human confirms."},{"t":"Zero Trust WireGuard VPN Control Plane","k":"Case study","h":"projects/zero-trust-vpn/","d":"An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand."},{"t":"Defense in Depth Network","k":"Case study","h":"projects/defense-in-depth/","d":"A segmented enterprise network in GNS3 with a firewall, WAF, malware scanning gateway, VPN zone and full traffic visibility."},{"t":"Mini Tor","k":"Case study","h":"projects/mini-tor/","d":"A chat app that routes messages through three onion routing relays in Docker, with end to end encryption and a live attack simulator."},{"t":"NetGuard Audit Toolkit","k":"Source","h":"https://github.com/waris206/Netguard-audit-toolkit","x":1},{"t":"WebTrust Security Snapshot","k":"Source","h":"https://github.com/waris206/WebTrust-Security-Snapshot","x":1},{"t":"Email Security Analyzer","k":"Source","h":"https://github.com/waris206/Email-Security-Analyzer","x":1},{"t":"PromptShield Test Bench","k":"Source","h":"https://github.com/waris206/PromptShield","x":1},{"t":"SSD TRIM Recovery","k":"Source","h":"https://github.com/Abdullah-Noman56/SSD-Trim-Recovery","x":1},{"t":"Applied Network Security labs","k":"Source","h":"https://github.com/waris206/Applied-Network-Security","x":1},{"t":"Binary Beasts CTF writeups","k":"Source","h":"https://github.com/waris206/Binary_Beasts-CTF-Writeups","x":1},{"t":"Hire me on Upwork","k":"Link","h":"https://www.upwork.com/freelancers/~013695d0869d0cc8f7","x":1},{"t":"GitHub profile","k":"Link","h":"https://github.com/waris206","x":1},{"t":"LinkedIn","k":"Link","h":"https://www.linkedin.com/in/muhammad-akash-waris-cyber","x":1},{"t":"TryHackMe profile","k":"Link","h":"https://tryhackme.com/p/XORgeist","x":1},{"t":"VulnFox","k":"Link","h":"https://vulnfox.com/","x":1},{"t":"Switch light or dark theme","k":"Action","a":"theme"}]</script>
+<script type="application/json" id="palette-data">[{"t":"Selected work","k":"Section","h":"./#work"},{"t":"Try the trust engine","k":"Section","h":"./#playground"},{"t":"Measured results","k":"Section","h":"./#proof"},{"t":"Services","k":"Section","h":"./#services"},{"t":"Tools and labs","k":"Section","h":"./#tools"},{"t":"Experience","k":"Section","h":"./#experience"},{"t":"About and certifications","k":"Section","h":"./#about"},{"t":"Contact","k":"Section","h":"./#contact"},{"t":"Certus TwinGuard","k":"Case study","h":"projects/twinguard/","d":"Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision."},{"t":"ThreatLens","k":"Case study","h":"projects/threatlens/","d":"VulnFox's malware and phishing triage platform. It scores a file with fixed rules first, then AI agents explain the score without being able to change it."},{"t":"HearthGuard","k":"Case study","h":"projects/hearthguard/","d":"An MCP server that investigates suspicious smart home activity like an analyst would, and proposes a response only after a human confirms."},{"t":"Zero Trust WireGuard VPN Control Plane","k":"Case study","h":"projects/zero-trust-vpn/","d":"An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand."},{"t":"Defense in Depth Network","k":"Case study","h":"projects/defense-in-depth/","d":"A segmented enterprise network in GNS3 with a firewall, WAF, malware scanning gateway, VPN zone and full traffic visibility."},{"t":"Mini Tor","k":"Case study","h":"projects/mini-tor/","d":"A chat app that routes messages through three onion routing relays in Docker, with end to end encryption and a live attack simulator."},{"t":"NetGuard Audit Toolkit","k":"Source","h":"https://github.com/waris206/Netguard-audit-toolkit","x":1},{"t":"WebTrust Security Snapshot","k":"Source","h":"https://github.com/waris206/WebTrust-Security-Snapshot","x":1},{"t":"Email Security Analyzer","k":"Source","h":"https://github.com/waris206/Email-Security-Analyzer","x":1},{"t":"PromptShield Test Bench","k":"Source","h":"https://github.com/waris206/PromptShield","x":1},{"t":"SSD TRIM Recovery","k":"Source","h":"https://github.com/Abdullah-Noman56/SSD-Trim-Recovery","x":1},{"t":"Applied Network Security labs","k":"Source","h":"https://github.com/waris206/Applied-Network-Security","x":1},{"t":"Binary Beasts CTF writeups","k":"Source","h":"https://github.com/waris206/Binary_Beasts-CTF-Writeups","x":1},{"t":"Hire me on Upwork","k":"Link","h":"https://www.upwork.com/freelancers/~013695d0869d0cc8f7","x":1},{"t":"GitHub profile","k":"Link","h":"https://github.com/waris206","x":1},{"t":"LinkedIn","k":"Link","h":"https://www.linkedin.com/in/muhammad-akash-waris-cyber","x":1},{"t":"TryHackMe profile","k":"Link","h":"https://tryhackme.com/p/XORgeist","x":1},{"t":"VulnFox","k":"Link","h":"https://vulnfox.com/","x":1},{"t":"Switch light or dark theme","k":"Action","a":"theme"}]</script>
 <footer class="foot">
   <div class="wrap">
     <span>&copy; 2026 Muhammad Akash Waris. Lab and course builds are personal or team projects, not client work.</span>

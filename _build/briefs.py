@@ -75,7 +75,7 @@ for p in data["projects"]:
     c.showPage()
     # 5 results
     frame(c, 5, "Results", p["name"])
-    title(c, "What the tests showed", H - 130)
+    title(c, "Measured outcomes", H - 130)
     rs = p["results"][:3]; cw = (W - 2 * M - 40) / 3
     for i, (fig, what) in enumerate(rs):
         x = M + i * (cw + 20)

@@ -101,6 +101,75 @@
   }
 
 
+
+  // ---- Hero mesh: nodes and packets, coloured by verdict ----
+  var cv = document.querySelector("[data-mesh]");
+  var ctx0 = cv && cv.getContext && !reduce ? cv.getContext("2d") : null;
+  if (ctx0) {
+    var ctx = ctx0, W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), nodes = [], pkts = [], running = true;
+    function css(v) { return getComputedStyle(root).getPropertyValue(v).trim(); }
+    function size() {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(46, Math.max(18, W * H / 26000)));
+      nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18 });
+    }
+    function near(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return dx * dx + dy * dy < 150 * 150; }
+    function spawn() {
+      var a = nodes[(Math.random() * nodes.length) | 0], cands = nodes.filter(function (b) { return b !== a && near(a, b); });
+      if (!cands.length) return;
+      var r = Math.random();
+      pkts.push({ a: a, b: cands[(Math.random() * cands.length) | 0], t: 0, c: r < .72 ? "--allow" : r < .9 ? "--step" : "--revoke" });
+    }
+    var last = 0;
+    function frame(ts) {
+      if (!running) return;
+      requestAnimationFrame(frame);
+      if (ts - last < 33) return; last = ts;
+      var line = css("--line-2"), dot = css("--faint");
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach(function (p) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
+      ctx.lineWidth = 1;
+      for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+        var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < 150 * 150) { ctx.globalAlpha = 1 - Math.sqrt(d2) / 150; ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = dot;
+      nodes.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.283); ctx.fill(); });
+      if (pkts.length < 9 && Math.random() < .08) spawn();
+      pkts = pkts.filter(function (k) {
+        k.t += .018; if (k.t >= 1) return false;
+        var x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
+        ctx.fillStyle = css(k.c); ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+        return true;
+      });
+    }
+    size(); requestAnimationFrame(frame);
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 200); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { var vis = e[0].isIntersecting; if (vis && !running) { running = true; requestAnimationFrame(frame); } else if (!vis) running = false; }).observe(cv);
+  }
+
+  // ---- Count the result figures up when they scroll into view ----
+  var figs = document.querySelectorAll("[data-countup]");
+  if (figs.length && !reduce && "IntersectionObserver" in window) {
+    var fio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        fio.unobserve(en.target);
+        var el = en.target, final = el.getAttribute("data-countup"), m = final.match(/^(\d+)(.*)$/);
+        if (!m) return;
+        var target = +m[1], rest = m[2], t0 = performance.now(), dur = 900;
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * e) + rest;
+          if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+        })(t0);
+      });
+    }, { threshold: .6 });
+    figs.forEach(function (f) { fio.observe(f); });
+  }
+
   // ---- Trust playground: a simplified, deterministic version of the TwinGuard decision rule ----
   var pg = document.querySelector("[data-pg]");
   if (pg) {
