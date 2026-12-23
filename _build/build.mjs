@@ -1,0 +1,326 @@
+// Static site generator, no dependencies. Run from the repo root: node _build/build.mjs
+import { writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { site, proof, services, projects, tools, experience, education, certs } from "./content.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const year = new Date().getFullYear();
+
+const icons = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+};
+
+const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M9 22 16 9l7 13" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="var(--accent)"/></svg>`;
+
+function head({ title, description, path, depth }) {
+  const up = "../".repeat(depth);
+  const canonical = site.url + path;
+  return `<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta name="theme-color" content="#0a0d11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(site.url)}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${up}assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.fullName,
+    jobTitle: site.role,
+    url: site.url,
+    sameAs: [site.links.github, site.links.linkedin, site.links.upwork],
+    alumniOf: "FAST NUCES Islamabad",
+  })}</script>
+</head>`;
+}
+
+function header(depth, current) {
+  const up = depth ? "../".repeat(depth) : "./";
+  const sec = depth ? up : "";
+  const nav = [
+    ["Work", `${sec}#work`],
+    ["Services", `${sec}#services`],
+    ["Experience", `${sec}#experience`],
+    ["About", `${sec}#about`],
+    ["Contact", `${sec}#contact`],
+  ];
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="${up}">${mark}<span>${esc(site.name)}</span></a>
+    <nav class="nav" aria-label="Main">${nav.map(([l, h]) => `<a href="${h}"${current === l ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">${icons.sun}</button>
+      <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu">${icons.menu}</button>
+      <a class="btn btn-primary btn-sm" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a>
+    </div>
+  </div>
+</header>`;
+}
+
+function footer(depth) {
+  const up = "../".repeat(depth);
+  return `<footer class="foot">
+  <div class="wrap">
+    <span>&copy; ${year} ${esc(site.fullName)}. Lab and course builds are personal or team projects, not client work.</span>
+    <span><a href="${site.links.github}" rel="noopener">GitHub</a> &nbsp; <a href="${site.links.linkedin}" rel="noopener">LinkedIn</a> &nbsp; <a href="${site.links.upwork}" rel="noopener">Upwork</a></span>
+  </div>
+</footer>
+<script src="${up}assets/site.js" defer></script>
+</body>
+</html>`;
+}
+
+const tags = (list) => `<ul class="tags">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+function contactBlock() {
+  return `<section id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div>
+      <h2>Send me what's broken.</h2>
+      <p>Tell me your OS, what you are trying to do and the error you see. I reply with what I think is wrong and how I would fix it, usually within a few hours.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a><a class="btn" href="mailto:${site.links.email}">Email me</a></div>
+    </div>
+    <ul class="contact-list">
+      <li><a href="${site.links.upwork}" rel="noopener">Upwork <span>profile</span></a></li>
+      <li><a href="mailto:${site.links.email}">Email <span>${esc(site.links.email)}</span></a></li>
+      <li><a href="${site.links.linkedin}" rel="noopener">LinkedIn <span>Muhammad Akash Waris</span></a></li>
+      <li><a href="${site.links.github}" rel="noopener">GitHub <span>waris206</span></a></li>
+    </ul>
+  </div>
+</div></section>`;
+}
+
+// ---------- Home ----------
+function home() {
+  const featured = projects.find((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+  return `${head({ title: `${site.name}, ${site.role}`, description: site.description, path: "", depth: 0 })}
+<body>
+${header(0)}
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="status-line"><span class="dot" aria-hidden="true"></span>Taking new work, ${esc(site.location)}</div>
+    <h1>I secure the servers, VPNs and networks <span class="accent">small teams depend on.</span></h1>
+    <p class="lede">I harden <strong>Linux servers</strong>, fix <strong>Nginx and SSL</strong>, set up <strong>WireGuard and IPsec</strong> and design <strong>Zero Trust</strong> access. Every change is explained, tested and handed over with notes.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#work">See the work</a><a class="btn" href="${site.links.upwork}" rel="noopener">Hire me on Upwork</a></div>
+    <dl class="facts">
+      <div><dt>Focus</dt><dd>Network and Zero Trust security</dd></div>
+      <div><dt>Now</dt><dd>Zero Trust intern, Protect Lab</dd></div>
+      <div><dt>Company</dt><dd>Co-founder, <a href="${site.links.vulnfox}" rel="noopener">VulnFox</a></dd></div>
+      <div><dt>Study</dt><dd>BS Cyber Security, FAST NUCES, 2027</dd></div>
+    </dl>
+  </div>
+  <div class="console" role="img" aria-label="Simulated feed of access decisions, modelled on the TwinGuard trust engine">
+    <div class="console-head"><b>trust-engine</b><span>ALLOW &middot; STEP-UP &middot; REVOKE</span></div>
+    <div class="console-body" data-feed aria-hidden="true"></div>
+    <div class="console-foot">Simulated feed, modelled on the decision engine in <a href="projects/twinguard/">TwinGuard</a></div>
+  </div>
+</div></section>
+
+<section id="proof" style="padding-top:24px"><div class="wrap">
+  <div class="sec-head"><div><h2>Measured results</h2><p>Each number comes from a test run or a published result in the project's own repository.</p></div></div>
+  <table class="proof reveal"><tbody>
+  ${proof.map((r) => `<tr><td class="fig">${esc(r.fig)}</td><td>${esc(r.what)}</td><td class="src"><a href="${r.href}">${esc(r.src)}</a></td></tr>`).join("\n  ")}
+  </tbody></table>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sec-head"><div><h2>Selected work</h2><p>Research, lab and team builds. Each one has a case study and a five slide brief you can download as a PDF.</p></div></div>
+  <div class="work">
+    <a class="card feature reveal" href="projects/${featured.slug}/">
+      <div>
+        <span class="kind">${esc(featured.kind)}</span>
+        <h3>${esc(featured.name)}</h3>
+        <p>${esc(featured.pitch)}</p>
+        ${tags(featured.stack.slice(0, 6))}
+      </div>
+      <div class="card-side">${featured.side.map(([b, s]) => `<div class="row"><span>${esc(s)}</span><b>${esc(b)}</b></div>`).join("")}</div>
+      <span class="go">${icons.arrow}</span>
+    </a>
+    ${rest
+      .map(
+        (p) => `<a class="card reveal" href="projects/${p.slug}/">
+      <span class="kind">${esc(p.kind)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.pitch)}</p>
+      <div class="metric"><b>${esc(p.metric[0])}</b><span>${esc(p.metric[1])}</span></div>
+      <span class="go">${icons.arrow}</span>
+    </a>`
+      )
+      .join("\n    ")}
+  </div>
+</div></section>
+
+<section id="tools" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><div><h2>Tools and labs</h2><p>Smaller open source tools I use and maintain.</p></div></div>
+  <ul class="toollist">
+  ${tools.map((t) => `<li class="reveal"><h3>${esc(t.name)}</h3><p>${esc(t.body)}</p><a class="repo" href="${t.repo}" rel="noopener">Source</a></li>`).join("\n  ")}
+  </ul>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head"><div><h2>What I take on</h2><p>Scoped, fixed price or hourly. We agree on scope first, and you get notes on every change.</p></div></div>
+  <div class="services">
+  ${services.map((s) => `<div class="svc reveal"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>${tags(s.tags)}</div>`).join("\n  ")}
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="sec-head"><div><h2>Experience</h2></div></div>
+  <ul class="timeline">
+  ${experience.map((e) => `<li class="reveal"><span class="when">${esc(e.when)}</span><div><h3>${esc(e.title)}</h3><span class="org">${esc(e.org)}</span><p>${esc(e.body)}</p></div></li>`).join("\n  ")}
+  </ul>
+</div></section>
+
+<section id="about"><div class="wrap two-col">
+  <div class="reveal">
+    <div class="sec-head" style="margin-bottom:20px"><h2>About</h2></div>
+    <div class="prose">
+      <p>I'm Akash, a final year Cyber Security student at FAST NUCES Islamabad. Most of my time goes into network security: firewalls, VPNs, segmentation and the monitoring that shows whether any of it works.</p>
+      <p>My final year project, TwinGuard, applies Zero Trust (NIST SP 800-207) to smart homes, and I'm doing the same work as an intern at Protect Lab. I co-founded VulnFox, and I lead the Binary Beasts CTF team.</p>
+      <p>For clients I keep it practical. I find the cause, fix it, show you the proof and write down what changed.</p>
+    </div>
+  </div>
+  <div class="reveal">
+    <h3 style="font-size:20px;margin:6px 0 14px">Education</h3>
+    <ul class="plain-list"><li><span><b>${esc(education.degree)}</b>, ${esc(education.school)}<br><span class="muted" style="font-size:14px">${esc(education.detail)}</span></span><span>${esc(education.when)}</span></li></ul>
+    <h3 style="font-size:20px;margin:30px 0 14px">Certifications</h3>
+    <ul class="plain-list">${certs.map((c) => `<li><span>${c.href ? `<a href="${c.href}" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</span><span>${esc(c.by)}</span></li>`).join("")}</ul>
+  </div>
+</div></section>
+
+${contactBlock()}
+</main>
+${footer(0)}`;
+}
+
+// ---------- Project pages ----------
+function slides(p) {
+  const n = (i) => `<span class="s-n">${i} / 5</span>`;
+  const r3 = p.results.slice(0, 3);
+  return [
+    `<div class="slide cover"><span class="s-k">${esc(p.kind)}</span><h2>${esc(p.name)}</h2><p style="max-width:70%">${esc(p.pitch)}</p><div class="s-foot">${esc(site.fullName)} &middot; ${esc(p.status)}</div>${n(1)}</div>`,
+    (() => {
+      const sents = p.problem.join(" ").split(/(?<=\.)\s+/);
+      const lead = sents[0];
+      const body = sents.slice(1).join(" ");
+      return `<div class="slide"><span class="s-k">The problem</span><h2>${esc(lead)}</h2>${body ? `<p style="max-width:80%">${esc(body)}</p>` : ""}${n(2)}</div>`;
+    })(),
+    `<div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow">${p.flow.map(([a, b]) => `<div><b>${esc(a)}</b>${esc(b)}</div>`).join("")}</div>${n(3)}</div>`,
+    `<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul>${p.built.slice(0, 4).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${n(4)}</div>`,
+    `<div class="slide"><span class="s-k">Results</span><h2>What the tests showed</h2><div class="s-grid">${r3.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><div class="s-foot" style="margin-top:2.4cqi">Source and data: ${esc(p.repo.replace("https://", ""))}</div>${n(5)}</div>`,
+  ].join("\n");
+}
+
+function projectPage(p, i) {
+  const next = projects[(i + 1) % projects.length];
+  const path = `projects/${p.slug}/`;
+  return `${head({ title: `${p.name}, ${site.name}`, description: p.pitch, path, depth: 2 })}
+<body>
+${header(2, "Work")}
+<main id="main">
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../../#work">Work</a> / ${esc(p.name)}</div>
+  <div class="p-hero">
+    <span class="mono muted">${esc(p.kind)}</span>
+    <h1 style="margin-top:10px">${esc(p.name)}</h1>
+    <p class="lede">${esc(p.pitch)}</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" type="button" data-open-deck>View the 5 slide brief</button>
+      <a class="btn" href="brief.pdf" download>Download brief (PDF)</a>
+      <a class="btn" href="${p.repo}" rel="noopener">Source on GitHub</a>
+    </div>
+  </div>
+  <dl class="meta">
+    <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
+    <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
+    <div><dt>Stack</dt><dd>${esc(p.stack.slice(0, 5).join(", "))}</dd></div>
+    <div><dt>Headline</dt><dd><span class="mono" style="color:var(--accent)">${esc(p.metric[0])}</span> ${esc(p.metric[1])}</dd></div>
+  </dl>
+  <div class="article">
+    <nav class="toc" aria-label="On this page">
+      <a href="#results">What the tests showed</a><a href="#how">How it fits together</a><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#tested">How I tested it</a><a href="#limits">What it doesn't cover</a>
+    </nav>
+    <div class="prose">
+      <h2 id="results">What the tests showed</h2>
+      <table class="results"><tbody>${p.results.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
+      <h2 id="how">How it fits together</h2>
+      <div class="pipeline">${p.flow.map(([a, b, key]) => `<div class="stage${key ? " key" : ""}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
+      <h2 id="problem">The problem</h2>
+      ${p.problem.map((t) => `<p>${esc(t)}</p>`).join("")}
+      <h2 id="built">What I built</h2>
+      <ul>${p.built.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      <h2 id="tested">How I tested it</h2>
+      <p>${esc(p.tested)}</p>
+      <h2 id="limits">What it doesn't cover</h2>
+      <ul class="limits">${p.limits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      ${p.ask ? `<h2>Worth asking me about</h2><ol>${p.ask.map((b) => `<li>${esc(b)}</li>`).join("")}</ol>` : ""}
+      <h2>Stack</h2>
+      ${tags(p.stack)}
+    </div>
+  </div>
+  <div class="next"><a href="../../#work"><small>Back</small><b>All work</b></a><a href="../${next.slug}/" style="text-align:right"><small>Next project</small><b>${esc(next.name)}</b></a></div>
+</div>
+${contactBlock()}
+</main>
+<div class="deck" role="dialog" aria-modal="true" aria-label="${esc(p.name)}, five slide brief">
+  <div class="deck-bar"><span>${esc(p.name)} &middot; brief</span><span data-count>1 / 5</span><span style="display:flex;gap:8px"><button class="btn btn-sm" type="button" data-print-deck>Save as PDF</button><button class="btn btn-sm" type="button" data-close>Close</button></span></div>
+  <div class="deck-stage">
+${slides(p)}
+  </div>
+  <div class="deck-nav"><button class="btn btn-sm" type="button" data-prev>Previous</button><button class="btn btn-sm btn-primary" type="button" data-next>Next</button></div>
+</div>
+${footer(2)}`;
+}
+
+function notFound() {
+  return `${head({ title: `Page not found, ${site.name}`, description: site.description, path: "404.html", depth: 0 })}
+<body>
+${header(0)}
+<main id="main"><section class="hero"><div class="wrap" style="display:block">
+  <div class="status-line"><span class="dot" style="background:var(--revoke)"></span>REVOKE &middot; 404</div>
+  <h1>This page doesn't exist.</h1>
+  <p class="lede">The address may be old. Everything current is on the home page.</p>
+  <a class="btn btn-primary" href="${site.url}">Go to the home page</a>
+</div></section></main>
+${footer(0)}`;
+}
+
+// ---------- Write ----------
+const out = (rel, html) => {
+  const f = join(ROOT, rel);
+  mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, html);
+};
+if (existsSync(join(ROOT, "projects"))) {
+  // keep generated PDFs, rewrite pages
+}
+out("index.html", home());
+out("404.html", notFound());
+projects.forEach((p, i) => out(`projects/${p.slug}/index.html`, projectPage(p, i)));
+out(
+  "sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${site.url}</loc></url>\n${projects.map((p) => `<url><loc>${site.url}projects/${p.slug}/</loc></url>`).join("\n")}\n</urlset>\n`
+);
+out("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
+out(".nojekyll", "");
+console.log(`Built home, 404 and ${projects.length} project pages.`);

@@ -1,0 +1,324 @@
+// All site content lives here. Edit this file, then run: node _build/build.mjs
+// Every figure below comes from the project's own public README or test suite.
+
+export const site = {
+  name: "Akash Waris",
+  fullName: "Muhammad Akash Waris",
+  role: "Network and Zero Trust security engineer",
+  url: "https://waris206.github.io/Portfolio/",
+  description:
+    "Akash Waris secures Linux servers, VPNs and networks, and builds Zero Trust systems. Final year BS Cyber Security, FAST NUCES Islamabad.",
+  location: "Islamabad, Pakistan (UTC+5)",
+  links: {
+    upwork: "https://www.upwork.com/freelancers/~013695d0869d0cc8f7",
+    github: "https://github.com/waris206",
+    linkedin: "https://www.linkedin.com/in/muhammad-akash-waris-cyber",
+    tryhackme: "https://tryhackme.com/p/XORgeist",
+    email: "akashwaris.cybersec@gmail.com",
+    vulnfox: "https://vulnfox.com",
+  },
+};
+
+export const proof = [
+  { fig: "0 / 65", what: "attack unlocks executed when the smart lock waited for the trust engine's decision", src: "TwinGuard", href: "projects/twinguard/" },
+  { fig: "16 / 16", what: "ProVerif security queries proven true for the TwinGuard protocol model", src: "TwinGuard", href: "projects/twinguard/" },
+  { fig: "42 / 51", what: "attacks flagged on the public UNSW IoT attack traces (AUC 0.800)", src: "TwinGuard", href: "projects/twinguard/" },
+  { fig: "221", what: "automated tests across the TwinGuard engine, gateway, client, twin and 3D model", src: "TwinGuard", href: "projects/twinguard/" },
+  { fig: "48", what: "unit and integration tests in HearthGuard, including a live MCP client over HTTP", src: "HearthGuard", href: "projects/hearthguard/" },
+];
+
+export const services = [
+  {
+    title: "Linux server hardening",
+    body: "Ubuntu and Debian VPS setup and lockdown: SSH, UFW, Fail2Ban, users and permissions, exposed ports. You get a before and after Nmap scan and written notes.",
+    tags: ["Ubuntu", "SSH", "UFW", "Fail2Ban", "Nmap"],
+  },
+  {
+    title: "Nginx, SSL and web security headers",
+    body: "HTTPS errors, certificates, redirects and reverse proxies fixed and verified, with security headers set and checked from outside.",
+    tags: ["Nginx", "Let's Encrypt", "TLS", "HSTS", "CSP"],
+  },
+  {
+    title: "VPNs and Zero Trust access",
+    body: "WireGuard and IPsec site to site or remote access, MTU and routing problems traced, and access moved from network location to identity and device checks.",
+    tags: ["WireGuard", "IPsec", "OpenVPN", "NIST SP 800-207"],
+  },
+  {
+    title: "Firewalls and network segmentation",
+    body: "pfSense, OPNsense and MikroTik rules, VLANs and DMZs, plus traffic visibility with Zeek and ELK so you can see what crosses each zone.",
+    tags: ["pfSense", "OPNsense", "MikroTik", "Zeek", "ELK"],
+  },
+  {
+    title: "Security reviews for small teams",
+    body: "A read only review of a server, domain or app before launch: TLS, DNS and email authentication, headers, secrets and obvious exposures, ranked by what to fix first.",
+    tags: ["SPF", "DKIM", "DMARC", "OWASP", "Reports"],
+  },
+  {
+    title: "Malware and phishing triage",
+    body: "Suspicious files and emails checked with static analysis, hash reputation and header forensics, with a plain verdict and the evidence behind it.",
+    tags: ["PE analysis", "YARA", "VirusTotal", "EML", "MITRE ATT&CK"],
+  },
+];
+
+// Projects. `featured: true` puts a project in the large card on the home page.
+// To add a new project, copy one entry, change the fields, and rebuild.
+export const projects = [
+  {
+    slug: "twinguard",
+    featured: true,
+    name: "Certus TwinGuard",
+    kind: "Final year research project",
+    pitch: "Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.",
+    status: "Paper and open artifact, Nov 2026",
+    role: "Lead architect and primary developer, team of three",
+    stack: ["Rust", "Python", "Node.js", "QUIC / TLS 1.3", "etcd", "MongoDB", "MQTT", "Docker", "ProVerif"],
+    repo: "https://github.com/waris206/Certus_twinguard",
+    metric: ["0 / 65", "attack unlocks executed on the held smart lock"],
+    side: [
+      ["16 / 16", "protocol queries proven"],
+      ["29 / 35", "household misuses flagged"],
+      ["AUC 0.931", "household detection"],
+      ["221", "automated tests"],
+    ],
+    problem: [
+      "Smart homes usually decide access once, at login. After that, a stolen phone or a compromised camera looks the same as the owner. Nothing checks whether the request makes sense for what is physically happening in the home.",
+      "TwinGuard asks a different question on every request: given who is asking, from which device, and what the home's sensors say right now, should this go through?",
+    ],
+    flow: [
+      ["Client Agent", "signed handshake, TUN interface"],
+      ["Relay", "payload blind QUIC, never decrypts"],
+      ["Connector (PEP)", "checks every frame against policy", true],
+      ["Trust Engine", "returns ALLOW, STEP-UP or REVOKE", true],
+      ["Digital twin", "signed sensor readings over MQTT"],
+    ],
+    built: [
+      "Three planes as Docker services: management (controller, etcd policy store, MongoDB audit store), data (client, relay, connector) and evidence (trust engine, digital twin, 3D twin).",
+      "An end to end ChaCha20-Poly1305 session inside two QUIC/TLS 1.3 hops, so the relay routes traffic it cannot read.",
+      "A connector written in Rust that enforces policy per frame and holds high criticality requests, such as the lock, until the trust engine decides.",
+      "A continuous trust engine in Python that fuses evidence from the device, the household's behaviour and the physical environment.",
+      "Firmware that seals sensor readings on the board with Ascon-AEAD128, and a ProVerif model of the protocol.",
+    ],
+    results: [
+      ["0 / 65", "attack unlocks executed when the lock was held for a decision. Without the hold, 30 of 30 went through."],
+      ["29 / 35", "household misuses flagged, with 16 of 426 normal requests flagged (AUC 0.931), averaged over five seeds."],
+      ["42 / 51", "attacks flagged on the public UNSW IoT attack traces (AUC 0.800)."],
+      ["16 / 16", "ProVerif queries true for the protocol as built. The handshake before the fix failed 3 queries."],
+      ["50 / 50", "nights the guarded learning still flagged a slow nightly attack. Ungated learning caught it on 5 of 50."],
+      ["221", "automated tests: 116 trust engine, 34 connector, 3 client, 1 mutual TLS, 19 digital twin, 48 3D twin."],
+    ],
+    tested: "Results come from a recorded laboratory day, a simulated household over five seeds, captured camera traffic, two public IoT datasets and a run on a real sensor board. Every result folder and the command that produced it are in the repository.",
+    limits: [
+      "On the laboratory day it caught 9 of 15 anomalies, with 2 of 20 false alarms. It is a research prototype, not a product.",
+      "With the alarm armed during a sensor outage, 5 of 5 requests were revoked instead of stepped up.",
+      "The formal result covers the protocol model, not the implementation or the physical lock.",
+    ],
+    ask: [
+      "How the hold on high criticality resources trades latency for safety.",
+      "Why the relay is payload blind and what it can still see.",
+      "How guarded learning stops an attacker from slowly teaching the model that an attack is normal.",
+    ],
+  },
+  {
+    slug: "threatlens",
+    name: "ThreatLens",
+    kind: "Lab build",
+    pitch: "Malware and phishing triage that scores a file with fixed rules first, then lets AI agents explain the score without changing it.",
+    status: "v3.0, Oct 2026",
+    role: "Sole developer",
+    stack: ["Node.js", "Express", "JavaScript", "SSE", "VirusTotal v3", "YARAify", "MalwareBazaar"],
+    repo: "https://github.com/waris206/ThreatLens",
+    metric: ["0 to 100", "deterministic risk score the AI cannot override"],
+    problem: [
+      "Analysts lose time on the first look at a suspicious file: what is it really, is it known, what does it import, and is it worth escalating. AI summaries help, but they can talk a harmless file into a threat or the reverse.",
+    ],
+    flow: [
+      ["Upload or .eml", "file, or email with attachments"],
+      ["Static checks", "magic bytes, entropy, strings, EXIF"],
+      ["PE and signature", "import table, Authenticode"],
+      ["Hard Risk Score", "fixed rules, 0 to 100", true],
+      ["Agent swarm", "explains the score, cannot change it"],
+    ],
+    built: [
+      "A pure JavaScript PE parser that reads architecture, sections, entry point and the full import table, with no native dependencies.",
+      "A YARA-Lite engine with five rule families (crypto wallets, ransomware, C2, suspicious imports, obfuscation) and validation callbacks to cut false positives.",
+      "Authenticode verification by walking the PKCS#7 structure, so a trusted vendor signature lowers risk.",
+      "Hash reputation from VirusTotal (70+ engines), YARAify and MalwareBazaar, each optional and failing safely.",
+      "Simulated sandbox behaviour mapped to MITRE ATT&CK, email triage for .eml files, a PIN protected SOC dashboard and a headless API for CI pipelines.",
+    ],
+    results: [
+      ["5", "YARA-Lite rule families with strict validation, for example the injection rule needs the full VirtualAllocEx, WriteProcessMemory and CreateRemoteThread triad."],
+      ["3", "AI agents in sequence (static analyst, OSINT, lead investigator), each bound to the fixed score."],
+      ["70+", "antivirus engines checked through VirusTotal by SHA-256, with timeouts and fallbacks."],
+    ],
+    tested: "Built against sample files of each type, including spoofed extensions, packed binaries and signed vendor executables, to check that the fixed score and the agents agree.",
+    limits: [
+      "The sandbox is simulated from imports. It does not run the sample.",
+      "Upload size is capped at 10 MB for the demo build.",
+    ],
+    ask: ["Why the fixed score is binding and the AI is not.", "How the false positive guards on hashes and PDF internals work."],
+  },
+  {
+    slug: "hearthguard",
+    name: "HearthGuard",
+    kind: "Hackathon build",
+    pitch: "An MCP server that investigates suspicious smart home activity like an analyst would, and proposes a response only after a human confirms.",
+    status: "Amazon Developer Hackathon 2026, Alexa+ track",
+    role: "Developer",
+    stack: ["TypeScript", "Node.js", "MCP (Streamable HTTP)", "Vite", "Vitest", "Playwright"],
+    repo: "https://github.com/waris206/HearthGuard",
+    metric: ["48", "unit and integration tests, including a live MCP client"],
+    problem: [
+      "Smart home owners get separate alerts: a wrong door code, a camera offline, a back door opened. Each is easy to ignore. Together they may be a break in, or the dog walker running late.",
+    ],
+    flow: [
+      ["get_home_context", "devices, members, schedules"],
+      ["investigate_events", "timeline and rules HG-R1 to R6", true],
+      ["check_peer_intelligence", "compact indicators from other homes"],
+      ["prepare_response", "propose, then human confirms", true],
+    ],
+    built: [
+      "Four MCP tools over Streamable HTTP, following MCP spec 2025-11-25.",
+      "Deterministic behaviour rules that report what fired, with evidence event ids, and what did not fire and why.",
+      "Peer intelligence that shares only compact indicators, such as a keyed hash device token and an hour bucket, never raw events.",
+      "A two step response: propose builds simulated actions and records nothing, confirm needs the proposal id and a code.",
+      "A web console that shows every MCP tool call the assistant made, with arguments, duration and results.",
+    ],
+    results: [
+      ["4", "MCP tools, each with structured, evidence linked output."],
+      ["48", "tests with Vitest, plus a headless Chromium end to end run with Playwright."],
+    ],
+    tested: "Unit and integration tests cover the rules, the indicator format and security hardening. An SDK smoke test calls all four tools against a running server.",
+    limits: ["All homes, devices and events are synthetic fixtures, and every protective action is simulated."],
+    ask: ["How the indicators let homes compare patterns without sharing their events."],
+  },
+  {
+    slug: "zero-trust-vpn",
+    name: "Zero Trust WireGuard VPN Control Plane",
+    kind: "Team build",
+    pitch: "An API driven control plane that provisions WireGuard peers, manages addresses and enforces MFA and roles, instead of editing config files by hand.",
+    status: "Secure Software Design, 2026",
+    role: "One of three developers",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "WireGuard", "JWT", "TOTP"],
+    repo: "https://github.com/habib-here/Automated-Zero-Trust-WireGuard-VPN-Control-Plane",
+    metric: ["15 min", "access token lifetime, with TOTP MFA and lockout"],
+    problem: [
+      "Small teams often run WireGuard by copying keys and editing config files by hand. Nobody knows who has access, old peers are never removed, and one leaked laptop key opens the network.",
+    ],
+    flow: [
+      ["Admin dashboard", "JWT bearer token"],
+      ["FastAPI + RBAC", "super_admin, admin, viewer", true],
+      ["Service layer", "users, peers, IP management, logs"],
+      ["WG sync agent", "wg set and wg-quick"],
+      ["WireGuard server", "peers added and removed"],
+    ],
+    built: [
+      "JWT authentication with 15 minute access tokens and TOTP based MFA.",
+      "Account lockout after 5 failed logins, for 30 minutes.",
+      "Role based access control with three roles, and an audit log of every change.",
+      "Automatic IP address management and a sync agent that applies changes to the WireGuard server.",
+    ],
+    results: [
+      ["5", "failed logins before a 30 minute lockout."],
+      ["3", "roles with separate permissions."],
+    ],
+    tested: "Tested against the course's secure implementation checklist: authentication, session handling, input validation and logging.",
+    limits: ["A course project with a single WireGuard server. It is not hardened for multi site production use."],
+    ask: ["How peer removal reaches the WireGuard server without restarting the tunnel."],
+  },
+  {
+    slug: "defense-in-depth",
+    name: "Defense in Depth Network",
+    kind: "Lab build",
+    pitch: "A segmented enterprise network in GNS3 with a firewall, WAF, malware scanning gateway, VPN zone and full traffic visibility.",
+    status: "Network Security, Nov 2025",
+    role: "Co-author, team of two",
+    stack: ["GNS3", "pfSense", "Open vSwitch", "Zeek", "ELK", "Nginx WAF", "ClamAV"],
+    repo: "https://github.com/waris206/Defense-in-Depth-Network-Security-Architecture",
+    metric: ["4", "VLAN zones with strict inter zone rules"],
+    problem: [
+      "A flat network lets one compromised machine reach everything. The goal was to show, layer by layer, how open source tools can stop and see an attack at each step.",
+    ],
+    flow: [
+      ["pfSense", "perimeter, NAT, default block on WAN", true],
+      ["OVS VLANs", "LAN, Admin, DMZ, VPN"],
+      ["Nginx WAF", "blocks SQLi and XSS"],
+      ["ClamAV gateway", "scans uploads"],
+      ["Zeek + ELK", "SPAN traffic, dashboards", true],
+    ],
+    built: [
+      "Four zones: LAN (VLAN 20), Admin and monitoring (VLAN 10), DMZ (VLAN 30) and VPN (VLAN 40).",
+      "A SPAN port on Open vSwitch that mirrors traffic to Zeek, with logs shipped to ELK dashboards.",
+      "An Nginx reverse proxy acting as a WAF in front of the DMZ web server, and a ClamAV gateway that blocks malicious uploads.",
+      "Remote access through a VPN zone with its own firewall rules.",
+    ],
+    results: [
+      ["4", "network zones, each with its own address range and policy."],
+      ["5", "security layers: firewall, segmentation, WAF, antivirus gateway and monitoring."],
+    ],
+    tested: "Each layer was tested with the attack it is meant to stop, such as SQL injection and XSS against the WAF and test malware uploads against ClamAV, and checked in Zeek and Kibana.",
+    limits: ["Built in a simulator, not on physical hardware."],
+    ask: ["What changes when this moves from GNS3 to real switches and a cloud edge."],
+  },
+  {
+    slug: "mini-tor",
+    name: "Mini Tor",
+    kind: "Team build",
+    pitch: "A chat app that routes messages through three onion routing relays in Docker, with end to end encryption and a live attack simulator.",
+    status: "2026",
+    role: "Team member",
+    stack: ["Python", "Docker", "React", "ECDH P-256", "AES-256-CTR", "HMAC-SHA256", "WebSockets"],
+    repo: "https://github.com/Abdullah-Noman56/mini-tor-network",
+    metric: ["3 hops", "guard, middle and exit relays"],
+    problem: ["Learning how Tor protects a sender is easier when every layer can be watched, attacked and torn down."],
+    flow: [
+      ["Onion proxy", "builds the circuit"],
+      ["Directory authority", "enforces IP and subnet diversity"],
+      ["Guard", "one layer peeled"],
+      ["Middle", "one layer peeled"],
+      ["Exit", "delivers the E2E sealed message", true],
+    ],
+    built: [
+      "Telescoping AES-256-CTR layers with HMAC-SHA256 tags at every hop to stop cell tagging.",
+      "ECDH P-256 key exchange for end to end encryption of the final payload.",
+      "Fixed 512 byte cells to hide message sizes, and subnet diversity rules against Sybil relays.",
+      "A threat simulator panel that triggers a man in the middle attack and shows the circuit being torn down.",
+    ],
+    results: [["512 B", "fixed cell size, so message length does not leak."], ["5", "containers: proxy, directory authority and three relays."]],
+    tested: "Tested by sending messages through the circuit and running the built in man in the middle scenarios from the simulator.",
+    limits: ["A single directory authority, so it is a teaching model rather than a real anonymity network."],
+    ask: ["Why per hop MACs matter even when the payload is already encrypted."],
+  },
+];
+
+export const tools = [
+  { name: "NetGuard Audit Toolkit", body: "Read only Linux and VPS posture audit: ports, SSH, firewall, privileged users, failed logins. Markdown and JSON reports.", repo: "https://github.com/waris206/Netguard-audit-toolkit" },
+  { name: "WebTrust Security Snapshot", body: "FastAPI dashboard that grades a domain's DNS, TLS, email authentication and security headers, with PDF reports.", repo: "https://github.com/waris206/WebTrust-Security-Snapshot" },
+  { name: "Email Security Analyzer", body: "CLI that checks SPF, DKIM, DMARC and blocklists from a raw .eml file and rates it safe, suspicious or malicious.", repo: "https://github.com/waris206/Email-Security-Analyzer" },
+  { name: "PromptShield Test Bench", body: "Authorised testing of LLM apps for prompt injection, system prompt extraction and data leakage, with CSV and JSON reports.", repo: "https://github.com/waris206/PromptShield" },
+  { name: "SSD TRIM Recovery", body: "Forensic tool that watches TRIM events with blktrace, reads blocks before they are erased and carves deleted files. Team project.", repo: "https://github.com/Abdullah-Noman56/SSD-Trim-Recovery" },
+  { name: "Applied Network Security labs", body: "Reproducible labs, starting with a segmented Docker cyber range that mirrors traffic for analysis.", repo: "https://github.com/waris206/Applied-Network-Security" },
+  { name: "Binary Beasts CTF writeups", body: "Writeups from the team I lead, across crypto, reverse engineering, web, pwn and forensics.", repo: "https://github.com/waris206/Binary_Beasts-CTF-Writeups" },
+];
+
+export const experience = [
+  { when: "Jun 2026 to now", title: "Zero Trust Security Intern", org: "Protect Lab", body: "Applying NIST SP 800-207 to smart home digital twins: policy enforcement, continuous trust evaluation and segmentation." },
+  { when: "Jun to Jul 2026", title: "Network Security Intern", org: "Watchium Security", body: "Hardened Ubuntu servers with Fail2Ban, ran Burp Suite assessments of mobile apps and correlated logs across systems." },
+  { when: "2025 to 2026", title: "Team lead", org: "Binary Beasts CTF team", body: "Lead the team on CTFtime, organise practice and write up solutions." },
+  { when: "Aug to Dec 2025", title: "Lab Demonstrator, Computer Networks", org: "FAST NUCES Islamabad", body: "Ran networking labs for undergraduate students: subnetting, routing, VLANs and packet analysis." },
+];
+
+export const education = {
+  degree: "BS Cyber Security",
+  school: "FAST NUCES Islamabad",
+  when: "2023 to 2027",
+  detail: "CGPA 3.65 / 4.00, Dean's List in 5 of 6 semesters. Coursework in cloud computing and cloud security, networking, blockchain and digital forensics.",
+};
+
+export const certs = [
+  { name: "CompTIA PenTest+", by: "CompTIA" },
+  { name: "Jr Penetration Tester", by: "TryHackMe" },
+  { name: "TryHackMe, top 1% globally", by: "TryHackMe", href: "https://tryhackme.com/p/XORgeist" },
+  { name: "Google Cybersecurity Certificate", by: "Google", href: "certificates/google-cyber-security.pdf" },
+  { name: "Connect and Protect: Networks and Network Security", by: "Google", href: "certificates/connect-and-protect-networks-and-network-security.pdf" },
+  { name: "Sound the Alarm: Detection and Response", by: "Google", href: "certificates/sound-the-alarm-detection-and-response.pdf" },
+];

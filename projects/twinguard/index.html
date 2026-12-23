@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certus TwinGuard, Akash Waris</title>
+<meta name="description" content="Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.">
+<link rel="canonical" href="https://waris206.github.io/Portfolio/projects/twinguard/">
+<meta name="theme-color" content="#0a0d11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Certus TwinGuard, Akash Waris">
+<meta property="og:description" content="Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.">
+<meta property="og:url" content="https://waris206.github.io/Portfolio/projects/twinguard/">
+<meta property="og:image" content="https://waris206.github.io/Portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Akash Waris","jobTitle":"Network and Zero Trust security engineer","url":"https://waris206.github.io/Portfolio/","sameAs":["https://github.com/waris206","https://www.linkedin.com/in/muhammad-akash-waris-cyber","https://www.upwork.com/freelancers/~013695d0869d0cc8f7"],"alumniOf":"FAST NUCES Islamabad"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M9 22 16 9l7 13" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.5" r="2" fill="var(--accent)"/></svg><span>Akash Waris</span></a>
+    <nav class="nav" aria-label="Main"><a href="../../#work" aria-current="page">Work</a><a href="../../#services">Services</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="crumbs"><a href="../../">Home</a> / <a href="../../#work">Work</a> / Certus TwinGuard</div>
+  <div class="p-hero">
+    <span class="mono muted">Final year research project</span>
+    <h1 style="margin-top:10px">Certus TwinGuard</h1>
+    <p class="lede">Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" type="button" data-open-deck>View the 5 slide brief</button>
+      <a class="btn" href="brief.pdf" download>Download brief (PDF)</a>
+      <a class="btn" href="https://github.com/waris206/Certus_twinguard" rel="noopener">Source on GitHub</a>
+    </div>
+  </div>
+  <dl class="meta">
+    <div><dt>Status</dt><dd>Paper and open artifact, Nov 2026</dd></div>
+    <div><dt>Role</dt><dd>Lead architect and primary developer, team of three</dd></div>
+    <div><dt>Stack</dt><dd>Rust, Python, Node.js, QUIC / TLS 1.3, etcd</dd></div>
+    <div><dt>Headline</dt><dd><span class="mono" style="color:var(--accent)">0 / 65</span> attack unlocks executed on the held smart lock</dd></div>
+  </dl>
+  <div class="article">
+    <nav class="toc" aria-label="On this page">
+      <a href="#results">What the tests showed</a><a href="#how">How it fits together</a><a href="#problem">The problem</a><a href="#built">What I built</a><a href="#tested">How I tested it</a><a href="#limits">What it doesn't cover</a>
+    </nav>
+    <div class="prose">
+      <h2 id="results">What the tests showed</h2>
+      <table class="results"><tbody><tr><td>0 / 65</td><td>attack unlocks executed when the lock was held for a decision. Without the hold, 30 of 30 went through.</td></tr><tr><td>29 / 35</td><td>household misuses flagged, with 16 of 426 normal requests flagged (AUC 0.931), averaged over five seeds.</td></tr><tr><td>42 / 51</td><td>attacks flagged on the public UNSW IoT attack traces (AUC 0.800).</td></tr><tr><td>16 / 16</td><td>ProVerif queries true for the protocol as built. The handshake before the fix failed 3 queries.</td></tr><tr><td>50 / 50</td><td>nights the guarded learning still flagged a slow nightly attack. Ungated learning caught it on 5 of 50.</td></tr><tr><td>221</td><td>automated tests: 116 trust engine, 34 connector, 3 client, 1 mutual TLS, 19 digital twin, 48 3D twin.</td></tr></tbody></table>
+      <h2 id="how">How it fits together</h2>
+      <div class="pipeline"><div class="stage"><b>Client Agent</b><span>signed handshake, TUN interface</span></div><div class="stage"><b>Relay</b><span>payload blind QUIC, never decrypts</span></div><div class="stage key"><b>Connector (PEP)</b><span>checks every frame against policy</span></div><div class="stage key"><b>Trust Engine</b><span>returns ALLOW, STEP-UP or REVOKE</span></div><div class="stage"><b>Digital twin</b><span>signed sensor readings over MQTT</span></div></div>
+      <h2 id="problem">The problem</h2>
+      <p>Smart homes usually decide access once, at login. After that, a stolen phone or a compromised camera looks the same as the owner. Nothing checks whether the request makes sense for what is physically happening in the home.</p><p>TwinGuard asks a different question on every request: given who is asking, from which device, and what the home's sensors say right now, should this go through?</p>
+      <h2 id="built">What I built</h2>
+      <ul><li>Three planes as Docker services: management (controller, etcd policy store, MongoDB audit store), data (client, relay, connector) and evidence (trust engine, digital twin, 3D twin).</li><li>An end to end ChaCha20-Poly1305 session inside two QUIC/TLS 1.3 hops, so the relay routes traffic it cannot read.</li><li>A connector written in Rust that enforces policy per frame and holds high criticality requests, such as the lock, until the trust engine decides.</li><li>A continuous trust engine in Python that fuses evidence from the device, the household's behaviour and the physical environment.</li><li>Firmware that seals sensor readings on the board with Ascon-AEAD128, and a ProVerif model of the protocol.</li></ul>
+      <h2 id="tested">How I tested it</h2>
+      <p>Results come from a recorded laboratory day, a simulated household over five seeds, captured camera traffic, two public IoT datasets and a run on a real sensor board. Every result folder and the command that produced it are in the repository.</p>
+      <h2 id="limits">What it doesn't cover</h2>
+      <ul class="limits"><li>On the laboratory day it caught 9 of 15 anomalies, with 2 of 20 false alarms. It is a research prototype, not a product.</li><li>With the alarm armed during a sensor outage, 5 of 5 requests were revoked instead of stepped up.</li><li>The formal result covers the protocol model, not the implementation or the physical lock.</li></ul>
+      <h2>Worth asking me about</h2><ol><li>How the hold on high criticality resources trades latency for safety.</li><li>Why the relay is payload blind and what it can still see.</li><li>How guarded learning stops an attacker from slowly teaching the model that an attack is normal.</li></ol>
+      <h2>Stack</h2>
+      <ul class="tags"><li>Rust</li><li>Python</li><li>Node.js</li><li>QUIC / TLS 1.3</li><li>etcd</li><li>MongoDB</li><li>MQTT</li><li>Docker</li><li>ProVerif</li></ul>
+    </div>
+  </div>
+  <div class="next"><a href="../../#work"><small>Back</small><b>All work</b></a><a href="../threatlens/" style="text-align:right"><small>Next project</small><b>ThreatLens</b></a></div>
+</div>
+<section id="contact"><div class="wrap">
+  <div class="contact reveal">
+    <div>
+      <h2>Send me what's broken.</h2>
+      <p>Tell me your OS, what you are trying to do and the error you see. I reply with what I think is wrong and how I would fix it, usually within a few hours.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Hire me on Upwork</a><a class="btn" href="mailto:akashwaris.cybersec@gmail.com">Email me</a></div>
+    </div>
+    <ul class="contact-list">
+      <li><a href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Upwork <span>profile</span></a></li>
+      <li><a href="mailto:akashwaris.cybersec@gmail.com">Email <span>akashwaris.cybersec@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">LinkedIn <span>Muhammad Akash Waris</span></a></li>
+      <li><a href="https://github.com/waris206" rel="noopener">GitHub <span>waris206</span></a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<div class="deck" role="dialog" aria-modal="true" aria-label="Certus TwinGuard, five slide brief">
+  <div class="deck-bar"><span>Certus TwinGuard &middot; brief</span><span data-count>1 / 5</span><span style="display:flex;gap:8px"><button class="btn btn-sm" type="button" data-print-deck>Save as PDF</button><button class="btn btn-sm" type="button" data-close>Close</button></span></div>
+  <div class="deck-stage">
+<div class="slide cover"><span class="s-k">Final year research project</span><h2>Certus TwinGuard</h2><p style="max-width:70%">Zero Trust access for smart homes, where a digital twin of the home's physical state is part of every access decision.</p><div class="s-foot">Muhammad Akash Waris &middot; Paper and open artifact, Nov 2026</div><span class="s-n">1 / 5</span></div>
+<div class="slide"><span class="s-k">The problem</span><h2>Smart homes usually decide access once, at login.</h2><p style="max-width:80%">After that, a stolen phone or a compromised camera looks the same as the owner. Nothing checks whether the request makes sense for what is physically happening in the home. TwinGuard asks a different question on every request: given who is asking, from which device, and what the home's sensors say right now, should this go through?</p><span class="s-n">2 / 5</span></div>
+<div class="slide"><span class="s-k">How it works</span><h2>Architecture</h2><div class="s-flow"><div><b>Client Agent</b>signed handshake, TUN interface</div><div><b>Relay</b>payload blind QUIC, never decrypts</div><div><b>Connector (PEP)</b>checks every frame against policy</div><div><b>Trust Engine</b>returns ALLOW, STEP-UP or REVOKE</div><div><b>Digital twin</b>signed sensor readings over MQTT</div></div><span class="s-n">3 / 5</span></div>
+<div class="slide"><span class="s-k">What I built</span><h2>Key engineering</h2><ul><li>Three planes as Docker services: management (controller, etcd policy store, MongoDB audit store), data (client, relay, connector) and evidence (trust engine, digital twin, 3D twin).</li><li>An end to end ChaCha20-Poly1305 session inside two QUIC/TLS 1.3 hops, so the relay routes traffic it cannot read.</li><li>A connector written in Rust that enforces policy per frame and holds high criticality requests, such as the lock, until the trust engine decides.</li><li>A continuous trust engine in Python that fuses evidence from the device, the household's behaviour and the physical environment.</li></ul><span class="s-n">4 / 5</span></div>
+<div class="slide"><span class="s-k">Results</span><h2>What the tests showed</h2><div class="s-grid"><div><b>0 / 65</b><span>attack unlocks executed when the lock was held for a decision. Without the hold, 30 of 30 went through.</span></div><div><b>29 / 35</b><span>household misuses flagged, with 16 of 426 normal requests flagged (AUC 0.931), averaged over five seeds.</span></div><div><b>42 / 51</b><span>attacks flagged on the public UNSW IoT attack traces (AUC 0.800).</span></div></div><div class="s-foot" style="margin-top:2.4cqi">Source and data: github.com/waris206/Certus_twinguard</div><span class="s-n">5 / 5</span></div>
+  </div>
+  <div class="deck-nav"><button class="btn btn-sm" type="button" data-prev>Previous</button><button class="btn btn-sm btn-primary" type="button" data-next>Next</button></div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Muhammad Akash Waris. Lab and course builds are personal or team projects, not client work.</span>
+    <span><a href="https://github.com/waris206" rel="noopener">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/muhammad-akash-waris-cyber" rel="noopener">LinkedIn</a> &nbsp; <a href="https://www.upwork.com/freelancers/~013695d0869d0cc8f7" rel="noopener">Upwork</a></span>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
